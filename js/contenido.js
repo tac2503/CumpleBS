@@ -1,0 +1,130 @@
+/* =====================================================================
+   CONTENIDO DE LA PÁGINA
+   ---------------------------------------------------------------------
+   Todo lo personal (textos, momentos, carta y razones) está aquí.
+   Edita este archivo y la página se actualiza sola; no hace falta tocar
+   el HTML ni el JavaScript.
+
+   Reglas rápidas:
+   - Cada texto va entre comillas "así".
+   - Si un texto lleva comillas dobles dentro, usa comillas simples por
+     fuera: 'Me dijo "hola"'.
+   - Cada elemento de una lista termina con una coma.
+   ===================================================================== */
+
+window.CONTENIDO = {
+
+  /* ---------- Portada ---------- */
+  nombre: "Brianna",
+  apellido: "Seecomar",
+
+  portada: {
+    antes: "Hoy celebramos a",
+    titulo: "¡Feliz cumpleaños!",
+    mensaje:
+      "Hoy el mundo celebra el día en que llegaste a él, y yo celebro la suerte de tenerte en mi vida. Que este nuevo año te regale tanta felicidad como la que tú me das cada día.",
+    boton: "Descubre tu sorpresa",
+  },
+
+  /* ---------- Línea del tiempo ----------
+     Agrega, quita o reordena momentos. Aparecen en este mismo orden.
+
+     fecha:       texto libre ("14 de febrero, 2024", "Verano 2023", ...)
+     titulo:      título corto del momento
+     descripcion: un par de frases
+     imagen:      (opcional) ruta a una foto dentro de la carpeta img/,
+                  por ejemplo "img/primera-cita.jpg". Déjalo en "" si no
+                  tienes foto y se mostrará el emoji.
+     emoji:       se muestra cuando no hay foto
+  */
+  momentos: [
+    {
+      fecha: "Mes · Año",
+      titulo: "El día que nos conocimos",
+      descripcion: "El día en que mi vida cambió, aunque yo todavía no lo sabía.",
+      imagen: "",
+      emoji: "✨",
+    },
+    {
+      fecha: "Mes · Año",
+      titulo: "Nuestra primera cita",
+      descripcion: "Los nervios, las risas y las ganas de que esa noche no se acabara nunca.",
+      imagen: "",
+      emoji: "☕",
+    },
+    {
+      fecha: "Mes · Año",
+      titulo: "El día que empezamos a ser novios",
+      descripcion: "Dijiste que sí, y desde entonces me siento el más afortunado.",
+      imagen: "",
+      emoji: "💕",
+    },
+    {
+      fecha: "Mes · Año",
+      titulo: "Nuestro primer viaje juntos",
+      descripcion: "Descubrir lugares nuevos es mucho mejor si es de tu mano.",
+      imagen: "",
+      emoji: "✈️",
+    },
+    {
+      fecha: "Mes · Año",
+      titulo: "Un día cualquiera que se volvió especial",
+      descripcion: "Porque contigo hasta lo cotidiano se convierte en un recuerdo bonito.",
+      imagen: "",
+      emoji: "🌅",
+    },
+    {
+      fecha: "Hoy",
+      titulo: "Tu cumpleaños",
+      descripcion: "Celebrando a la persona más increíble que conozco.",
+      imagen: "",
+      emoji: "🎂",
+    },
+  ],
+
+  // Tarjeta que cierra la línea del tiempo
+  finalLineaTiempo: {
+    titulo: "Continuará…",
+    descripcion: "Lo mejor todavía está por venir. Nos quedan miles de momentos por vivir juntos.",
+    emoji: "♾️",
+  },
+
+  /* ---------- Carta ----------
+     Reemplaza estos párrafos por tu propia carta.
+     Cada texto entre comillas es un párrafo.
+  */
+  carta: {
+    saludo: "Mi querida Brianna:",
+    parrafos: [
+      "Hoy es tu día, y quería regalarte algo que no se pudiera envolver: un pedacito de todo lo que siento por ti.",
+      "Desde que llegaste a mi vida, todo tiene más color. Gracias por tu paciencia, por tus risas, por cada abrazo y por quedarte incluso en los días difíciles. Contigo aprendí que el amor también es calma, es hogar y es elegirse todos los días.",
+      "Deseo que este nuevo año te traiga todo lo que sueñas, que sigas brillando como solo tú sabes hacerlo y que nunca olvides lo increíble que eres. Yo voy a estar aquí, a tu lado, para celebrarte hoy y siempre.",
+    ],
+    despedida: "Te quiero con todo mi corazón,",
+    firma: "Tomás",
+  },
+
+  /* ---------- Razones por las que te quiero ----------
+     Pon tantas como quieras; cada una es una tarjeta.
+  */
+  razones: [
+    "Porque tu risa es mi sonido favorito en el mundo.",
+    "Por cómo se te iluminan los ojos cuando hablas de lo que te apasiona.",
+    "Porque contigo hasta lo cotidiano se siente especial.",
+    "Por lo fuerte que eres, incluso en los días difíciles.",
+    "Porque me haces querer ser una mejor persona.",
+    "Por tus abrazos, que arreglan cualquier mal día.",
+    "Porque me entiendes sin que tenga que decir nada.",
+    "Por la forma tan bonita en que cuidas a quienes quieres.",
+    "Porque eres mi lugar seguro.",
+    "Por todas las aventuras que hemos vivido y las que nos faltan.",
+    "Porque eres hermosa por dentro y por fuera.",
+    "Simplemente porque eres tú.",
+  ],
+
+  // Mensaje que aparece al descubrir todas las razones
+  razonesFinal: "…y miles de razones más que no caben en esta página. ♥",
+
+  /* ---------- Pie de página ---------- */
+  pie: "Hecho con todo mi amor para ti",
+};

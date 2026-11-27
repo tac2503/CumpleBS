@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz cumpleaños, Brianna ♥</title>
+  <meta name="description" content="Una sorpresa de cumpleaños para Brianna Seecomar.">
+  <meta property="og:title" content="Feliz cumpleaños, Brianna ♥">
+  <meta property="og:description" content="Tengo una sorpresa para ti...">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#6e1a37">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <nav class="nav" aria-label="Secciones">
+    <a class="nav-logo" href="#inicio" data-contenido="nombre"></a>
+    <button class="nav-menu-boton" type="button" aria-expanded="false" aria-controls="navEnlaces" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-enlaces" id="navEnlaces">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#historia">Nuestra historia</a></li>
+      <li><a href="#carta">Tu carta</a></li>
+      <li><a href="#razones">Razones</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada" id="inicio">
+    <div class="corazones" aria-hidden="true"></div>
+
+    <div class="portada-contenido">
+      <p class="portada-antes" data-contenido="portada.antes"></p>
+      <h1 class="portada-nombre">
+        <span data-contenido="nombre"></span>
+        <span data-contenido="apellido"></span>
+      </h1>
+      <div class="separador" aria-hidden="true"><span>♥</span></div>
+      <p class="portada-titulo" data-contenido="portada.titulo"></p>
+      <p class="portada-mensaje" data-contenido="portada.mensaje"></p>
+      <a class="boton" href="#historia" id="botonSorpresa">
+        <span data-contenido="portada.boton"></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <svg class="portada-ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C240,125 480,10 720,55 C960,100 1200,25 1440,65 L1440,120 L0,120 Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- ===================== LÍNEA DEL TIEMPO ===================== -->
+    <section class="seccion seccion-historia" id="historia">
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Nuestra historia</p>
+        <h2 class="seccion-titulo">Cada momento contigo</h2>
+        <p class="seccion-texto">Algunos de los momentos que nos trajeron hasta aquí. Ábrela y recórrela.</p>
+        <button class="boton boton-vino" type="button" id="ltBoton" aria-expanded="false" aria-controls="ltContenedor">
+          <span class="boton-texto">Abrir nuestra historia</span>
+          <svg class="boton-flecha" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="lt-contenedor" id="ltContenedor" inert>
+        <div class="lt-interior">
+          <p class="lt-ayuda">
+            <span class="solo-mouse">Arrastra con el mouse</span><span class="solo-tactil">Desliza con el dedo</span>
+            para recorrer nuestra historia
+          </p>
+          <div class="lt-controles">
+            <button class="lt-flecha" type="button" data-direccion="-1" aria-label="Momento anterior">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lt-progreso" aria-hidden="true"><span></span></div>
+            <button class="lt-flecha" type="button" data-direccion="1" aria-label="Momento siguiente">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="lt-pista" id="ltPista" tabindex="0" aria-label="Línea del tiempo, usa las flechas del teclado para recorrerla">
+            <ol class="lt-lista" id="ltLista"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CARTA ===================== -->
+    <section class="seccion seccion-carta" id="carta">
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Para ti</p>
+        <h2 class="seccion-titulo">Una carta desde mi corazón</h2>
+      </div>
+
+      <div class="sobre-zona aparecer" id="sobreZona">
+        <button class="sobre" type="button" id="sobre" aria-label="Abrir la carta">
+          <span class="sobre-fondo"></span>
+          <span class="sobre-papel" aria-hidden="true"><span>Para ti</span><span class="sobre-papel-corazon">♥</span></span>
+          <span class="sobre-frente"></span>
+          <span class="sobre-solapa"></span>
+          <span class="sobre-sello" aria-hidden="true">♥</span>
+        </button>
+        <p class="sobre-ayuda">Toca el sobre para abrir tu carta</p>
+      </div>
+
+      <article class="carta" id="cartaPapel" tabindex="-1" hidden>
+        <p class="carta-saludo" data-contenido="carta.saludo"></p>
+        <div class="carta-cuerpo" id="cartaCuerpo"></div>
+        <p class="carta-despedida" data-contenido="carta.despedida"></p>
+        <p class="carta-firma" data-contenido="carta.firma"></p>
+        <button class="boton boton-suave" type="button" id="cartaCerrar">Guardar la carta en el sobre</button>
+      </article>
+    </section>
+
+    <!-- ===================== RAZONES ===================== -->
+    <section class="seccion seccion-razones" id="razones">
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Por qué te quiero</p>
+        <h2 class="seccion-titulo">Razones por las que te quiero</h2>
+        <p class="seccion-texto">Toca cada tarjeta para descubrir una razón.</p>
+      </div>
+
+      <div class="razones-contador aparecer">
+        <p>Has descubierto <strong id="razonesVistas">0</strong> de <strong id="razonesTotal">0</strong></p>
+        <div class="razones-barra" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="razones-grid" id="razonesGrid"></div>
+
+      <div class="razones-final" id="razonesFinal" hidden>
+        <p data-contenido="razonesFinal"></p>
+        <button class="boton boton-suave" type="button" id="razonesReiniciar">Volver a empezar</button>
+      </div>
+
+      <p class="solo-lectores" aria-live="polite" id="razonesAnuncio"></p>
+    </section>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie">
+    <p class="pie-titulo">Feliz cumpleaños, mi amor</p>
+    <p class="pie-texto"><span data-contenido="pie"></span> · <span data-contenido="carta.firma"></span></p>
+  </footer>
+
+  <!-- Visor de fotos de la línea del tiempo -->
+  <dialog class="visor" id="visor" aria-label="Foto">
+    <button class="visor-cerrar" type="button" aria-label="Cerrar foto">×</button>
+    <img alt="">
+    <p class="visor-texto"></p>
+  </dialog>
+
+  <canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
+
+  <script src="js/contenido.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
