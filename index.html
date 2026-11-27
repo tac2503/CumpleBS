@@ -123,23 +123,36 @@
     <section class="seccion seccion-razones" id="razones">
       <div class="seccion-cabecera aparecer">
         <p class="seccion-etiqueta">Por qué te quiero</p>
-        <h2 class="seccion-titulo">Razones por las que te quiero</h2>
-        <p class="seccion-texto">Toca cada tarjeta para descubrir una razón.</p>
+        <h2 class="seccion-titulo"><span id="razonesCantidad"></span> razones por las que te quiero</h2>
+        <p class="seccion-texto">Toca un corazón para descubrir una razón. Tu avance se guarda en este dispositivo, así que puedes volver cuando quieras.</p>
       </div>
 
-      <div class="razones-contador aparecer">
-        <p>Has descubierto <strong id="razonesVistas">0</strong> de <strong id="razonesTotal">0</strong></p>
-        <div class="razones-barra" aria-hidden="true"><span></span></div>
-      </div>
+      <div class="razones-layout aparecer">
+        <!-- Tarjeta con la razón elegida (se queda fija mientras recorres los corazones) -->
+        <div class="razones-panel">
+          <article class="razon-destacada" id="razonDestacada">
+            <div class="rd-cabecera">
+              <span id="razonNumero">Por qué te quiero</span>
+              <span class="rd-contador" id="razonesContador"></span>
+            </div>
+            <p class="rd-texto" id="razonTexto" aria-live="polite"></p>
+            <div class="rd-pie">
+              <div class="razones-barra" aria-hidden="true"><span></span></div>
+              <button class="boton boton-vino boton-pequeno" type="button" id="razonAzar">Una al azar</button>
+            </div>
+          </article>
+        </div>
 
-      <div class="razones-grid" id="razonesGrid"></div>
+        <div class="razones-grid" id="razonesGrid" aria-label="Corazones con razones"></div>
+      </div>
 
       <div class="razones-final" id="razonesFinal" hidden>
         <p data-contenido="razonesFinal"></p>
-        <button class="boton boton-suave" type="button" id="razonesReiniciar">Volver a empezar</button>
       </div>
 
-      <p class="solo-lectores" aria-live="polite" id="razonesAnuncio"></p>
+      <p class="razones-reiniciar-zona">
+        <button class="razones-reiniciar" type="button" id="razonesReiniciar" hidden>Volver a empezar desde cero</button>
+      </p>
     </section>
   </main>
 

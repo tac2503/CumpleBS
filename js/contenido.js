@@ -105,7 +105,9 @@ window.CONTENIDO = {
   },
 
   /* ---------- Razones por las que te quiero ----------
-     Pon tantas como quieras; cada una es una tarjeta.
+     Pensado para 100 (o las que quieras): cada texto es un corazón
+     numerado en la grilla. El título de la sección y el contador usan
+     la cantidad automáticamente ("100 razones por las que te quiero").
   */
   razones: [
     "Porque tu risa es mi sonido favorito en el mundo.",
@@ -113,7 +115,7 @@ window.CONTENIDO = {
     "Porque contigo hasta lo cotidiano se siente especial.",
     "Por lo fuerte que eres, incluso en los días difíciles.",
     "Porque me haces querer ser una mejor persona.",
-    "Por tus abrazos, que arreglan cualquier mal día.",
+    "Por tus palabras, que arreglan cualquier mal día.",
     "Porque me entiendes sin que tenga que decir nada.",
     "Por la forma tan bonita en que cuidas a quienes quieres.",
     "Porque eres mi lugar seguro.",

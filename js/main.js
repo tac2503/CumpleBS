@@ -398,76 +398,144 @@
     });
   }
 
-  /* ---------- Razones ---------- */
+  /* ---------- Razones ----------
+     Grilla de corazones numerados + tarjeta destacada con la razón elegida.
+     Las razones descubiertas se guardan en el navegador (localStorage) para
+     poder seguir otro día sin perder el avance. */
   function iniciarRazones() {
-    const grid = $('#razonesGrid');
     const razones = Array.isArray(C.razones) ? C.razones : [];
     const total = razones.length;
-    const vistas = $('#razonesVistas');
+    const grid = $('#razonesGrid');
+    const tarjeta = $('#razonDestacada');
+    const numero = $('#razonNumero');
+    const texto = $('#razonTexto');
+    const contador = $('#razonesContador');
     const barra = $('.razones-barra span');
     const final = $('#razonesFinal');
-    const anuncio = $('#razonesAnuncio');
-    let descubiertas = 0;
+    const reiniciar = $('#razonesReiniciar');
+    const azar = $('#razonAzar');
+    const CLAVE = 'cumpleBS-razones-vistas';
 
-    $('#razonesTotal').textContent = total;
+    $('#razonesCantidad').textContent = total;
+    // 100 razones → 10 columnas; con menos razones la grilla se ajusta sola
+    grid.style.setProperty('--columnas', Math.min(10, Math.max(3, Math.ceil(Math.sqrt(total)))));
 
-    const actualizar = () => {
-      vistas.textContent = descubiertas;
-      barra.style.width = total ? `${(descubiertas / total) * 100}%` : '0%';
+    const leer = () => {
+      try {
+        const guardadas = JSON.parse(localStorage.getItem(CLAVE));
+        return Array.isArray(guardadas) ? guardadas.filter((i) => Number.isInteger(i) && i >= 0 && i < total) : [];
+      } catch {
+        return [];
+      }
+    };
+    const guardar = () => {
+      try {
+        localStorage.setItem(CLAVE, JSON.stringify([...vistas]));
+      } catch {
+        /* sin almacenamiento disponible: el avance solo dura esta visita */
+      }
     };
 
-    razones.forEach((texto, i) => {
-      const tarjeta = crear('button', 'razon');
-      tarjeta.type = 'button';
+    const vistas = new Set(leer());
+    let activa = -1;
 
-      const interior = crear('span', 'razon-interior');
+    const reproducir = (el, clase) => {
+      el.classList.remove(clase);
+      void el.offsetWidth; // reinicia la animación
+      el.classList.add(clase);
+    };
 
-      const frente = crear('span', 'razon-cara razon-frente');
-      frente.append(
-        crear('span', 'razon-numero', `Razón #${i + 1}`),
-        crear('span', 'razon-corazon', '♥'),
-        crear('span', 'razon-pista', 'Toca para descubrir')
-      );
-
-      const reverso = crear('span', 'razon-cara razon-reverso');
-      reverso.setAttribute('aria-hidden', 'true');
-      reverso.append(crear('span', 'razon-numero', `#${i + 1}`), crear('span', 'razon-texto', texto));
-
-      interior.append(frente, reverso);
-      tarjeta.append(interior);
-      grid.append(tarjeta);
-
-      tarjeta.addEventListener('click', () => {
-        if (tarjeta.classList.contains('revelada')) return;
-        tarjeta.classList.add('revelada');
-        frente.setAttribute('aria-hidden', 'true');
-        reverso.removeAttribute('aria-hidden');
-        descubiertas++;
-        actualizar();
-        anuncio.textContent = texto;
-        if (descubiertas === total) {
-          setTimeout(() => {
-            final.hidden = false;
-            confeti.lanzar(180);
-          }, reducirMovimiento ? 0 : 700);
-        }
-      });
+    const fichas = razones.map((_, i) => {
+      const ficha = crear('button', 'razon-ficha');
+      ficha.type = 'button';
+      ficha.append(crear('span', 'razon-ficha-numero', String(i + 1)));
+      ficha.addEventListener('click', () => mostrar(i));
+      ficha.addEventListener('animationend', () => ficha.classList.remove('recien'));
+      grid.append(ficha);
+      return ficha;
     });
 
-    $('#razonesReiniciar').addEventListener('click', () => {
-      $$('.razon', grid).forEach((t) => {
-        t.classList.remove('revelada');
-        $('.razon-frente', t).removeAttribute('aria-hidden');
-        $('.razon-reverso', t).setAttribute('aria-hidden', 'true');
-      });
-      descubiertas = 0;
-      actualizar();
+    function marcar(i) {
+      const vista = vistas.has(i);
+      fichas[i].classList.toggle('vista', vista);
+      fichas[i].setAttribute('aria-label', `Razón ${i + 1}${vista ? ', descubierta' : ''}`);
+    }
+
+    function mensajeInicial() {
+      numero.textContent = 'Por qué te quiero';
+      texto.textContent =
+        vistas.size === 0
+          ? 'Toca cualquier corazón para descubrir una razón.'
+          : vistas.size === total
+            ? 'Ya las descubriste todas. Toca cualquier corazón para volver a leerla.'
+            : `Ya descubriste ${vistas.size}. Toca otro corazón para seguir.`;
+    }
+
+    function actualizarContador() {
+      const n = vistas.size;
+      contador.textContent = n === total && total > 0 ? '¡Todas! ♥' : `${n} / ${total}`;
+      contador.setAttribute('aria-label', `${n} de ${total} descubiertas`);
+      barra.style.width = total ? `${(n / total) * 100}%` : '0%';
+      reiniciar.hidden = n === 0;
+      azar.textContent = n === total ? 'Releer una' : 'Una al azar';
+    }
+
+    function mostrar(i) {
+      if (activa >= 0) {
+        fichas[activa].classList.remove('activa');
+        fichas[activa].removeAttribute('aria-current');
+      }
+      activa = i;
+      fichas[i].classList.add('activa');
+      fichas[i].setAttribute('aria-current', 'true');
+
+      numero.textContent = `Razón #${i + 1}`;
+      texto.textContent = razones[i];
+      reproducir(tarjeta, 'cambiando');
+
+      if (vistas.has(i)) return;
+      vistas.add(i);
+      guardar();
+      marcar(i);
+      reproducir(fichas[i], 'recien');
+      actualizarContador();
+
+      if (vistas.size === total) {
+        setTimeout(() => {
+          final.hidden = false;
+          confeti.lanzar(180);
+        }, reducirMovimiento ? 0 : 700);
+      }
+    }
+
+    azar.addEventListener('click', () => {
+      const indices = razones.map((_, i) => i);
+      let opciones = indices.filter((i) => !vistas.has(i));
+      if (!opciones.length) opciones = indices.filter((i) => i !== activa);
+      if (!opciones.length) return;
+      mostrar(opciones[Math.floor(Math.random() * opciones.length)]);
+    });
+
+    reiniciar.addEventListener('click', () => {
+      if (!window.confirm('¿Ocultar todas las razones descubiertas y empezar de nuevo?')) return;
+      vistas.clear();
+      guardar();
+      if (activa >= 0) {
+        fichas[activa].classList.remove('activa');
+        fichas[activa].removeAttribute('aria-current');
+        activa = -1;
+      }
+      fichas.forEach((_, i) => marcar(i));
       final.hidden = true;
-      anuncio.textContent = '';
-      grid.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'center' });
+      mensajeInicial();
+      actualizarContador();
+      tarjeta.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'center' });
     });
 
-    actualizar();
+    fichas.forEach((_, i) => marcar(i));
+    final.hidden = !(total > 0 && vistas.size === total);
+    mensajeInicial();
+    actualizarContador();
   }
 
   /* ---------- Confeti ---------- */
