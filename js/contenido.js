@@ -19,11 +19,11 @@ window.CONTENIDO = {
   apellido: "Seecomar",
 
   portada: {
-    antes: "Hoy celebramos a",
-    titulo: "¡Feliz cumpleaños!",
+    antes: "Hoy celebro la vida de",
+    titulo: "¡Feliz cumpleaños amor!",
     mensaje:
-      "Hoy el mundo celebra el día en que llegaste a él, y yo celebro la suerte de tenerte en mi vida. Que este nuevo año te regale tanta felicidad como la que tú me das cada día.",
-    boton: "Descubre tu sorpresa",
+      "Hoy el mundo celebra el día en que llegaste a él, y yo celebro la suerte de tenerte en mi vida. Que este nuevo año (literalmente) te regale tanta felicidad como la que tú me das cada día.",
+    boton: "Descubre lo que hice exclusivamente para ti"
   },
 
   /* ---------- Línea del tiempo ----------
@@ -39,22 +39,22 @@ window.CONTENIDO = {
   */
   momentos: [
     {
-      fecha: "Mes · Año",
+      fecha: "Noviembre · 2025",
       titulo: "El día que nos conocimos",
       descripcion: "El día en que mi vida cambió, aunque yo todavía no lo sabía.",
       imagen: "",
       emoji: "✨",
     },
     {
-      fecha: "Mes · Año",
+      fecha: "Diciembre · 2025",
       titulo: "Nuestra primera cita",
       descripcion: "Los nervios, las risas y las ganas de que esa noche no se acabara nunca.",
       imagen: "",
       emoji: "☕",
     },
     {
-      fecha: "Mes · Año",
-      titulo: "El día que empezamos a ser novios",
+      fecha: "Junio · 2026",
+      titulo: "Nuestra primera llamada",
       descripcion: "Dijiste que sí, y desde entonces me siento el más afortunado.",
       imagen: "",
       emoji: "💕",
@@ -86,7 +86,7 @@ window.CONTENIDO = {
   finalLineaTiempo: {
     titulo: "Continuará…",
     descripcion: "Lo mejor todavía está por venir. Nos quedan miles de momentos por vivir juntos.",
-    emoji: "♾️",
+    emoji: "💞",
   },
 
   /* ---------- Carta ----------
@@ -100,7 +100,7 @@ window.CONTENIDO = {
       "Desde que llegaste a mi vida, todo tiene más color. Gracias por tu paciencia, por tus risas, por cada abrazo y por quedarte incluso en los días difíciles. Contigo aprendí que el amor también es calma, es hogar y es elegirse todos los días.",
       "Deseo que este nuevo año te traiga todo lo que sueñas, que sigas brillando como solo tú sabes hacerlo y que nunca olvides lo increíble que eres. Yo voy a estar aquí, a tu lado, para celebrarte hoy y siempre.",
     ],
-    despedida: "Te quiero con todo mi corazón,",
+    despedida: "Te amo con todo mi corazón,",
     firma: "Tomás",
   },
 

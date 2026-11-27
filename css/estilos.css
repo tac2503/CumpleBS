@@ -620,6 +620,11 @@ button {
   scroll-snap-align: center;
 }
 
+/* Todo en la misma columna: el punto, la tarjeta y el tallo se superponen por filas */
+.lt-momento > * {
+  grid-column: 1;
+}
+
 .lt-momento + .lt-momento {
   margin-left: 1.25rem;
 }
@@ -756,10 +761,15 @@ button.lt-imagen:hover img {
 }
 
 /* Escritorio con suficiente alto: tarjetas en zigzag arriba y abajo de la línea */
-@media (min-width: 900px) and (min-height: 700px) {
+@media (min-width: 900px) and (min-height: 820px) {
   .lt-pista {
     --lt-ancho: 300px;
+    padding-block: 1rem 2rem;
     scroll-snap-type: none;
+  }
+
+  .lt-imagen {
+    aspect-ratio: 5 / 2;
   }
 
   .lt-lista {
@@ -826,7 +836,8 @@ button.lt-imagen:hover img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: clamp(3rem, 10vw, 5rem);
+  /* Deja sitio para la solapa abierta (≈36% del ancho del sobre) */
+  padding-top: calc(min(86vw, 440px) * 0.37 - 1.5rem);
 }
 
 .sobre {
@@ -1080,7 +1091,7 @@ button.lt-imagen:hover img {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0.8rem;
-  max-width: 1100px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
