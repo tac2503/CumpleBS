@@ -21,6 +21,8 @@ window.CONTENIDO = {
             invierno, así que esto es el 31 de diciembre a las 12:00 a. m.
             en Adeje y el 30 de diciembre a las 7:00 p. m. en Colombia.
      clave: para entrar antes, agrega ?ver=tomas al final de la dirección.
+     sinInternet: sale solo si ya es la hora pero no hay conexión para
+            confirmarla (la hora se le pregunta a GitHub, no al celular).
   */
   espera: {
     abre: "2026-12-31T00:00:00Z",
@@ -28,6 +30,7 @@ window.CONTENIDO = {
     antes: "Brianna, ya casi es",
     titulo: "Tu cumpleaños",
     mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:00 a. m. en punto.",
+    sinInternet: "Tu sorpresa necesita internet para abrirse. Revisa tu conexión y se abre sola.",
   },
 
   /* ---------- Portada ---------- */

@@ -17,15 +17,22 @@
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/contenido.js"></script>
   <script>
-    // Decide si toca mostrar la cuenta regresiva antes de pintar nada, para que
-    // la página no se alcance a ver ni un instante
+    // Tapa la página antes de pintar nada, para que no se alcance a ver ni un
+    // instante. Quien la destapa es js/main.js, cuando confirma la hora real;
+    // desde entonces este dispositivo lo recuerda y ya no vuelve a taparla.
     (() => {
       const raiz = document.documentElement;
       const espera = (window.CONTENIDO || {}).espera || {};
       const clave = new URLSearchParams(location.search).get('ver');
+      let yaAbierta = false;
+      try {
+        yaAbierta = localStorage.getItem('cumpleBS-abierta') === espera.abre;
+      } catch {
+        /* sin almacenamiento disponible: se confirma la hora en cada visita */
+      }
       raiz.classList.add('js');
       if (espera.clave && clave === espera.clave) raiz.classList.add('vista-previa');
-      else if (Date.now() < Date.parse(espera.abre)) raiz.classList.add('en-espera');
+      else if (!yaAbierta && Date.parse(espera.abre)) raiz.classList.add('en-espera');
     })();
   </script>
 </head>
@@ -33,7 +40,7 @@
 
   <!-- ===================== CUENTA REGRESIVA =====================
        Tapa toda la página hasta la fecha de apertura -->
-  <div class="espera" id="espera">
+  <div class="espera comprobando" id="espera">
     <div class="corazones" aria-hidden="true"></div>
     <div class="espera-contenido">
       <p class="portada-antes" data-contenido="espera.antes"></p>
@@ -47,6 +54,7 @@
       <!-- La obra la dibuja js/obra.js y avanza con los días que faltan -->
       <div class="espera-obra"><canvas id="obra" role="img" aria-label="Un muñequito con casco arma un regalo gigante a martillazos"></canvas></div>
       <p class="espera-mensaje" data-contenido="espera.mensaje"></p>
+      <p class="espera-mensaje espera-sin-hora" data-contenido="espera.sinInternet"></p>
     </div>
   </div>
 

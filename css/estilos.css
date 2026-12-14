@@ -449,6 +449,26 @@ button {
   display: grid;
 }
 
+/* Mientras se confirma la hora solo se ve el fondo */
+.espera-contenido {
+  transition: opacity 0.5s ease;
+}
+
+.espera.comprobando .espera-contenido {
+  opacity: 0;
+}
+
+/* Ya es la hora, pero no hay internet para confirmarla */
+.espera .espera-sin-hora,
+.espera.sin-hora .espera-reloj,
+.espera.sin-hora .espera-mensaje {
+  display: none;
+}
+
+.espera.sin-hora .espera-sin-hora {
+  display: block;
+}
+
 /* Llegó la hora: se desvanece y deja ver la portada */
 .espera.abierta {
   display: grid;

@@ -41,7 +41,9 @@ https://tac2503.github.io/CumpleBS/?ver=tomas
 
 La palabra se cambia en `espera.clave`. Solo funciona con esa dirección: quien entre por la normal sigue viendo la cuenta regresiva. Para ver el momento en que se abre, pon en `espera.abre` una hora un minuto más tarde que la actual, mírala en tu computadora y **devuélvela a `2026-12-31T00:00:00Z`** antes de subir los cambios.
 
-La cuenta regresiva es una sorpresa, no un candado: usa el reloj del dispositivo de quien entra, y los textos están en un repositorio público.
+La hora se le pregunta a GitHub, así que cambiar el reloj del celular no adelanta nada. Por eso la página necesita internet para confirmar la hora la primera vez que se abre; después, ese dispositivo lo recuerda. Solo si abres `index.html` como archivo en tu computadora se usa el reloj de la computadora.
+
+Aun así es una sorpresa, no un candado: los textos y la clave están en un repositorio público.
 
 ### Agregar tu voz a la carta
 

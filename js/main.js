@@ -53,9 +53,48 @@
     });
   }
 
+  /* ---------- Hora real ----------
+     Cambiar el reloj del celular no adelanta nada: la hora viene de GitHub (la
+     cabecera Date de sus respuestas) y avanza con performance.now(), que no
+     depende de ese reloj. */
+  const horaReal = (() => {
+    // Abierta como archivo en el computador no hay servidor a quién preguntarle
+    const sinServidor = location.protocol === 'file:';
+    let base = null;
+
+    return {
+      // Milisegundos, o null si todavía no se ha podido confirmar
+      ahora() {
+        if (sinServidor) return Date.now();
+        return base == null ? null : base + performance.now();
+      },
+      async consultar() {
+        if (sinServidor) return true;
+        const control = new AbortController();
+        const limite = setTimeout(() => control.abort(), 8000);
+        try {
+          const respuesta = await fetch(location.pathname, {
+            method: 'HEAD',
+            cache: 'no-store',
+            signal: control.signal,
+          });
+          // La cabecera viene sin fracciones: medio segundo más es lo más cercano
+          const hora = Date.parse(respuesta.headers.get('Date')) + 500 || Date.now();
+          const nueva = hora - performance.now();
+          if (base == null || Math.abs(nueva - base) > 1500) base = nueva;
+          return true;
+        } catch {
+          return false;
+        } finally {
+          clearTimeout(limite);
+        }
+      },
+    };
+  })();
+
   /* ---------- Cuenta regresiva ----------
-     El <head> ya decidió si hay que esperar (clase en-espera). Mientras tanto
-     nada de la página arranca; al llegar la hora se llama a abrir(). */
+     El <head> ya tapó la página (clase en-espera). Mientras tanto nada de ella
+     arranca; cuando la hora real llega a la de apertura se llama a abrir(). */
   function iniciarEspera(abrir) {
     const raiz = document.documentElement;
     const zona = $('#espera');
@@ -69,6 +108,7 @@
     const meta = Date.parse(C.espera.abre);
     const numeros = $$('[data-unidad]', zona);
     let reloj;
+    let abierta = false;
 
     // Es solo un adorno: si falla, la cuenta sigue y la página se abre igual
     let avanzarObra = () => {};
@@ -79,7 +119,14 @@
     }
 
     const contar = () => {
-      const faltan = Math.max(0, Math.ceil((meta - Date.now()) / 1000));
+      if (abierta) return;
+      // Sin confirmar se muestra la cuenta del celular, pero nunca se abre con ella
+      const confirmada = horaReal.ahora();
+      const faltan = Math.max(0, Math.ceil((meta - (confirmada ?? Date.now())) / 1000));
+      if (!faltan && confirmada != null) {
+        destapar();
+        return;
+      }
       let resto = faltan;
       numeros.forEach((el) => {
         const unidad = Number(el.dataset.unidad);
@@ -89,18 +136,51 @@
         // Al final quedan solo los minutos, y después solo los segundos
         el.parentElement.hidden = unidad > 1 && faltan < unidad;
       });
-      if (faltan) {
-        avanzarObra(faltan);
-        return;
-      }
+      zona.classList.toggle('sin-hora', !faltan);
+      zona.classList.remove('comprobando');
+      avanzarObra(confirmada == null ? Math.max(faltan, 11) : faltan);
+    };
+
+    const destapar = () => {
+      abierta = true;
       clearInterval(reloj);
+      try {
+        localStorage.setItem('cumpleBS-abierta', C.espera.abre);
+      } catch {
+        /* sin almacenamiento disponible: la próxima visita confirma la hora otra vez */
+      }
       raiz.classList.remove('en-espera');
       zona.classList.add('abierta');
       setTimeout(() => zona.remove(), 1600);
       abrir();
     };
-    reloj = setInterval(contar, 250);
-    contar();
+
+    const empezar = () => {
+      if (!reloj) reloj = setInterval(contar, 250);
+      contar();
+    };
+
+    // Vuelve a preguntar cada tanto, y al regresar a la pestaña o a internet
+    let preguntando = false;
+    let siguiente;
+    const confirmarHora = async () => {
+      if (preguntando || abierta) return;
+      preguntando = true;
+      clearTimeout(siguiente);
+      const bien = await horaReal.consultar();
+      preguntando = false;
+      empezar();
+      siguiente = setTimeout(confirmarHora, bien ? 5 * 60000 : 4000);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) confirmarHora();
+    });
+    window.addEventListener('online', confirmarHora);
+    confirmarHora();
+    // Con una conexión lenta, no dejar la pantalla vacía
+    setTimeout(() => {
+      if (!reloj) empezar();
+    }, 2000);
   }
 
   /* ---------- Corazones flotantes ---------- */
