@@ -27,7 +27,7 @@ window.CONTENIDO = {
     clave: "tomas",
     antes: "Brianna, ya casi es",
     titulo: "Tu cumpleaños",
-    mensaje: "Te preparé algo. Se abre el 31 de diciembre a las 12:00 a. m. en punto.",
+    mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:00 a. m. en punto.",
   },
 
   /* ---------- Portada ---------- */

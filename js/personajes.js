@@ -2,7 +2,8 @@
    Los dos personajes en pixel art, traídos del proyecto YearAgo
    (js/art.js: drawCharacter y drawBoy, vista de frente).
    Cada uno es una lista de cuatro cuadros: quieto, parpadeo y dos de
-   saludo. El parpadeo y el saludo de ella se agregaron para esta página.
+   saludo. El parpadeo y el saludo de ella se agregaron para esta página,
+   igual que el obrero: él mismo con casco y martillo (para js/obra.js).
    ===================================================================== */
 window.PERSONAJES = (() => {
   'use strict';
@@ -141,17 +142,80 @@ window.PERSONAJES = (() => {
     }
   }
 
-  function cuadros(dibujar) {
-    return [0, 1, 2, 3].map((cuadro) => {
-      const c = lienzo(ANCHO + MARGEN * 2, ALTO + MARGEN * 2);
-      const g = c.getContext('2d');
-      dibujar((x, y, w, h, color) => {
-        g.fillStyle = color;
-        g.fillRect(x + MARGEN, y + MARGEN, w, h);
-      }, cuadro);
-      return contorno(contorno(c, '#100d22'), '#fffaf6');
-    });
+  /* ---------- Él, de obrero ---------- */
+  const CASCO = { base: '#f2b632', claro: '#ffd873', oscuro: '#c98a1a' };
+
+  function dibujarObreroFrente(px, cuadro) {
+    dibujarEl(px, cuadro);
+    px(8, -1, 8, 1, CASCO.base); px(6, 0, 12, 4, CASCO.base);
+    px(11, -2, 2, 5, CASCO.claro); px(7, 1, 2, 1, CASCO.claro);
+    px(4, 4, 16, 1, CASCO.oscuro); px(4, 3, 16, 1, CASCO.base);
   }
+
+  // De perfil, con el martillo arriba (golpea = false) o dando el golpe
+  function dibujarObreroPerfil(px, golpea) {
+    const { pelo, piel, buzo, lineas, pantalon, zapatos } = COLORES_EL;
+    const buzoOscuro = oscurecer(buzo, 0.35);
+    const suela = oscurecer(zapatos, 0.22);
+    const ojo = '#1f1720';
+
+    // Zapatos, pantalón y buzo
+    px(8, 28, 4, 2, suela); px(8, 30, 4, 1, suela);
+    px(11, 28, 5, 2, zapatos); px(11, 30, 5, 1, suela);
+    px(9, 22, 3, 6, oscurecer(pantalon, 0.2)); px(11, 22, 3, 6, pantalon);
+    px(8, 14, 8, 8, buzo); px(8, 21, 8, 2, buzoOscuro); px(8, 14, 1, 7, aclarar(buzo, 0.2));
+    px(8, 17, 8, 1, lineas); px(8, 19, 8, 1, lineas);
+    px(7, 12, 4, 4, buzoOscuro);
+    // Cabeza, pelo y cara
+    px(8, 4, 10, 9, piel); px(9, 13, 7, 1, piel); px(18, 8, 1, 2, piel);
+    px(7, 2, 11, 3, pelo); px(6, 3, 5, 6, pelo); px(8, 5, 10, 1, pelo); px(15, 6, 3, 1, pelo);
+    px(10, 8, 2, 2, oscurecer(piel, 0.14));
+    px(15, 7, 2, 1, oscurecer(pelo, 0.3));
+    if (golpea) {
+      px(15, 10, 2, 1, ojo); // cierra los ojos con el golpe
+    } else {
+      px(15, 9, 2, 2, ojo); px(15, 9, 1, 1, '#ffffff');
+    }
+    px(16, 11, 1, 1, mezclar(piel, '#e2607e', 0.3)); px(16, 12, 2, 1, mezclar(piel, '#7a2c3a', 0.6));
+    // Casco
+    px(9, -1, 7, 1, CASCO.base); px(7, 0, 11, 4, CASCO.base); px(9, 0, 5, 1, CASCO.claro);
+    px(6, 3, 15, 1, CASCO.base); px(6, 4, 15, 1, CASCO.oscuro);
+    // Brazo y martillo
+    const mango = '#b98252';
+    const hierro = '#b9bccb';
+    if (golpea) {
+      px(11, 15, 3, 3, buzo); px(13, 16, 4, 2, buzo); px(13, 16, 4, 1, lineas);
+      px(19, 17, 5, 2, mango); px(17, 16, 2, 3, piel);
+      px(24, 14, 4, 7, hierro); px(24, 14, 1, 7, '#e8eaf2'); px(24, 20, 4, 1, '#7f8296');
+    } else {
+      px(11, 14, 3, 3, buzo); px(14, 13, 3, 3, buzo); px(16, 12, 3, 2, buzo); px(14, 15, 3, 1, lineas);
+      px(20, 2, 2, 8, mango); px(19, 9, 3, 3, piel);
+      px(17, -2, 8, 4, hierro); px(17, -2, 8, 1, '#e8eaf2'); px(17, 1, 8, 1, '#7f8296');
+    }
+  }
+
+  function pintar(dibujar, cuadro, margen = MARGEN) {
+    const c = lienzo(ANCHO + margen * 2, ALTO + margen * 2);
+    const g = c.getContext('2d');
+    dibujar((x, y, w, h, color) => {
+      g.fillStyle = color;
+      g.fillRect(x + margen, y + margen, w, h);
+    }, cuadro);
+    return contorno(contorno(c, '#100d22'), '#fffaf6');
+  }
+
+  const cuadros = (dibujar) => [0, 1, 2, 3].map((cuadro) => pintar(dibujar, cuadro));
+
+  // El casco y el martillo se salen del cuadro normal, por eso llevan más margen
+  const MARGEN_OBRERO = 7;
+  const obrero = {
+    margen: MARGEN_OBRERO,
+    arriba: pintar(dibujarObreroPerfil, false, MARGEN_OBRERO),
+    golpe: pintar(dibujarObreroPerfil, true, MARGEN_OBRERO),
+    frente: pintar(dibujarObreroFrente, 0, MARGEN_OBRERO),
+    parpadeo: pintar(dibujarObreroFrente, 1, MARGEN_OBRERO),
+    saludo: [2, 3].map((cuadro) => pintar(dibujarObreroFrente, cuadro, MARGEN_OBRERO)),
+  };
 
   function corazon() {
     const colores = { X: '#ff8fb8', H: '#ffd6e6', D: '#d65a86' };
@@ -167,5 +231,5 @@ window.PERSONAJES = (() => {
     return contorno(c, '#100d22');
   }
 
-  return { el: cuadros(dibujarEl), ella: cuadros(dibujarElla), corazon: corazon() };
+  return { el: cuadros(dibujarEl), ella: cuadros(dibujarElla), obrero, corazon: corazon(), contorno, lienzo };
 })();

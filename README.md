@@ -4,7 +4,7 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 
 ## Secciones
 
-- **Cuenta regresiva**: tapa toda la página hasta el 31 de diciembre a las 12:00 a. m. de Canarias (7:00 p. m. del 30 en Colombia) y se abre sola.
+- **Cuenta regresiva**: tapa toda la página hasta el 31 de diciembre a las 12:00 a. m. de Canarias (7:00 p. m. del 30 en Colombia) y se abre sola. Mientras tanto, el muñequito arma un regalo gigante que avanza con los días: la tapa se pone en la última hora y el moño en los últimos diez segundos.
 - **Portada**: su nombre, un mensaje de cumpleaños y confeti.
 - **Nuestra historia**: línea del tiempo que se abre con un botón y se recorre arrastrando con el mouse, con la rueda, con las flechas o deslizando el dedo.
 - **Nuestra distancia**: un globo terráqueo con los dos personajes del proyecto YearAgo, unidos por una línea, con la hora de cada lugar y los días que faltan para verse. Se puede girar con el dedo o el mouse, y la luz del globo muestra dónde es de día en ese momento.

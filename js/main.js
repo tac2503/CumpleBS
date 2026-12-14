@@ -70,6 +70,14 @@
     const numeros = $$('[data-unidad]', zona);
     let reloj;
 
+    // Es solo un adorno: si falla, la cuenta sigue y la página se abre igual
+    let avanzarObra = () => {};
+    try {
+      avanzarObra = window.crearObra($('#obra'), { quieto: reducirMovimiento });
+    } catch (error) {
+      console.error(error);
+    }
+
     const contar = () => {
       const faltan = Math.max(0, Math.ceil((meta - Date.now()) / 1000));
       let resto = faltan;
@@ -81,7 +89,10 @@
         // Al final quedan solo los minutos, y después solo los segundos
         el.parentElement.hidden = unidad > 1 && faltan < unidad;
       });
-      if (faltan) return;
+      if (faltan) {
+        avanzarObra(faltan);
+        return;
+      }
       clearInterval(reloj);
       raiz.classList.remove('en-espera');
       zona.classList.add('abierta');
