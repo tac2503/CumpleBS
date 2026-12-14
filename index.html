@@ -30,6 +30,7 @@
       <li><a href="#historia">Nuestra historia</a></li>
       <li><a href="#carta">Tu carta</a></li>
       <li><a href="#razones">Razones</a></li>
+      <li><a href="#regalos">Regalos</a></li>
     </ul>
   </nav>
 
@@ -153,6 +154,31 @@
       <p class="razones-reiniciar-zona">
         <button class="razones-reiniciar" type="button" id="razonesReiniciar" hidden>Volver a empezar desde cero</button>
       </p>
+    </section>
+
+    <!-- ===================== SALA DE REGALOS ===================== -->
+    <section class="seccion sala" id="regalos">
+      <!-- Guirnalda: los bombillos los pone js/main.js y se encienden con cada regalo -->
+      <div class="guirnalda" id="guirnalda" role="img">
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,8 Q50,72 100,8 Q150,72 200,8 Q250,72 300,8"/>
+        </svg>
+      </div>
+
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Para consentirte</p>
+        <h2 class="seccion-titulo">La sala de regalos</h2>
+        <p class="seccion-texto">Raspa cada tarjeta para ver qué hay detrás. Con cada regalo que destapes se van encendiendo las luces.</p>
+      </div>
+
+      <ul class="regalos-lista" id="regalosLista"></ul>
+
+      <p class="regalos-final" id="regalosFinal" data-contenido="regalosFinal" hidden></p>
+
+      <p class="razones-reiniciar-zona">
+        <button class="razones-reiniciar" type="button" id="regalosReiniciar" hidden>Volver a tapar los regalos</button>
+      </p>
+      <p class="solo-lectores" aria-live="polite" id="regalosAnuncio"></p>
     </section>
   </main>
 

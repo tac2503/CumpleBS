@@ -538,6 +538,322 @@
     actualizarContador();
   }
 
+  /* ---------- Sala de regalos ----------
+     Cada tarjeta tiene encima un <canvas> con una lámina metálica que se borra
+     al pasar el dedo o el mouse. Con la mitad raspada, el resto se quita solo. */
+  const CORAZON = new Path2D(
+    'M12 21C5 14.600 2 11.300 2 7.600 2 4.600 4.300 2.500 7 2.500c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5 2.100 5 5.100 0 3.700-3 7-10 13.400z'
+  );
+  const LAMINAS = [
+    ['#c2975a', '#f6e4ba', '#d4af72', '#f1d9a6', '#b98d4b'], // dorada
+    ['#c9647f', '#f7ccd6', '#e08aa0', '#f4bfcb', '#bd5975'], // rosa
+    ['#c7b1a6', '#fbf2ec', '#dccabf', '#f4e8e0', '#bba497'], // perla
+    ['#a9614a', '#f2c9b5', '#cf8a6f', '#ecbda7', '#9c553f'], // cobre
+  ];
+
+  function crearLamina(canvas, tono, alDestapar) {
+    const ctx = canvas.getContext('2d');
+    const COLUMNAS = 20;
+    const FILAS = 14;
+    let celdas; // cuadrícula gruesa para saber cuánto se ha raspado
+    let raspadas;
+    let empezada = false;
+    let terminada = false;
+    let w = 0;
+    let h = 0;
+    let puntero = null;
+    let inicio = null;
+    let ultimo = null;
+    let raspando = false;
+
+    function pintar() {
+      if (empezada || terminada || !canvas.clientWidth) return;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      celdas = new Uint8Array(COLUMNAS * FILAS);
+      raspadas = 0;
+
+      const brillo = ctx.createLinearGradient(0, 0, w, h);
+      tono.forEach((color, i) => brillo.addColorStop(i / (tono.length - 1), color));
+      ctx.fillStyle = brillo;
+      ctx.fillRect(0, 0, w, h);
+
+      // Corazones estampados, dejando libre la franja del texto
+      ctx.fillStyle = 'rgba(66, 12, 32, 0.13)';
+      const paso = 30;
+      for (let fila = 0; fila * paso * 0.8 < h + paso; fila++) {
+        const y = fila * paso * 0.8;
+        if (Math.abs(y - h / 2) < 22) continue;
+        for (let x = fila % 2 ? paso / 2 : 0; x < w + paso; x += paso) {
+          ctx.save();
+          ctx.translate(x - 6, y - 6);
+          ctx.scale(0.5, 0.5);
+          ctx.fill(CORAZON);
+          ctx.restore();
+        }
+      }
+
+      ctx.fillStyle = '#420c20';
+      ctx.font = '800 17px Nunito, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Raspa aquí', w / 2, h / 2);
+    }
+
+    function punto(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * w, y: ((e.clientY - r.top) / r.height) * h };
+    }
+
+    function raspar(hasta, e) {
+      if (!empezada) {
+        empezada = true;
+        canvas.style.touchAction = 'none';
+      }
+      const desde = ultimo || hasta;
+      const pincel = Math.max(34, Math.min(48, Math.min(w, h) * 0.2));
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = ctx.strokeStyle = '#000';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = pincel * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(desde.x, desde.y);
+      ctx.lineTo(hasta.x + 0.01, hasta.y);
+      ctx.stroke();
+
+      const pasos = Math.max(1, Math.ceil(Math.hypot(hasta.x - desde.x, hasta.y - desde.y) / 6));
+      for (let i = 1; i <= pasos; i++) {
+        const x = desde.x + ((hasta.x - desde.x) * i) / pasos;
+        const y = desde.y + ((hasta.y - desde.y) * i) / pasos;
+        // Borde irregular, como una raspadita de verdad
+        for (let j = 0; j < 4; j++) {
+          const a = Math.random() * Math.PI * 2;
+          const d = pincel * (0.36 + Math.random() * 0.18);
+          ctx.beginPath();
+          ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 0.8 + Math.random() * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        contar(x, y, pincel / 2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ultimo = hasta;
+
+      confeti.migas(e.clientX, e.clientY, tono);
+      if (raspadas / celdas.length >= 0.5) destapar();
+    }
+
+    function contar(x, y, radio) {
+      const cw = w / COLUMNAS;
+      const ch = h / FILAS;
+      for (let f = Math.max(0, Math.floor((y - radio) / ch)); f < FILAS && f * ch < y + radio; f++) {
+        for (let c = Math.max(0, Math.floor((x - radio) / cw)); c < COLUMNAS && c * cw < x + radio; c++) {
+          const i = f * COLUMNAS + c;
+          if (celdas[i] || Math.hypot((c + 0.5) * cw - x, (f + 0.5) * ch - y) > radio) continue;
+          celdas[i] = 1;
+          raspadas++;
+        }
+      }
+    }
+
+    function destapar() {
+      if (terminada) return;
+      terminada = true;
+      canvas.classList.add('fuera');
+      setTimeout(() => {
+        canvas.hidden = terminada;
+      }, reducirMovimiento ? 0 : 500);
+      alDestapar();
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (terminada || puntero !== null || e.button !== 0) return;
+      puntero = e.pointerId;
+      inicio = punto(e);
+      ultimo = null;
+      // Con el dedo se espera a saber si el gesto es raspar o bajar por la página
+      raspando = e.pointerType !== 'touch' || empezada;
+      canvas.setPointerCapture(puntero);
+      if (raspando) raspar(inicio, e);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (terminada || e.pointerId !== puntero) return;
+      const p = punto(e);
+      if (!raspando) {
+        const dx = Math.abs(p.x - inicio.x);
+        if (dx < 4 || dx < Math.abs(p.y - inicio.y)) return;
+        raspando = true;
+        ultimo = inicio;
+      }
+      raspar(p, e);
+    });
+    const soltar = (e) => {
+      if (e.pointerId === puntero) puntero = ultimo = null;
+    };
+    canvas.addEventListener('pointerup', soltar);
+    canvas.addEventListener('pointercancel', soltar);
+
+    // Un toque sin arrastrar deja una marca, para que se entienda que se raspa
+    canvas.addEventListener('click', (e) => {
+      if (empezada || terminada) return;
+      raspar(punto(e), e);
+      ultimo = null;
+    });
+    // Con teclado se destapa de una vez
+    canvas.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      destapar();
+    });
+
+    if ('ResizeObserver' in window) new ResizeObserver(pintar).observe(canvas);
+    // Repinta cuando cargue la fuente del texto
+    if (document.fonts && document.fonts.load) document.fonts.load('800 17px Nunito').then(pintar, () => {});
+    pintar();
+
+    return {
+      quitar() {
+        terminada = true;
+        canvas.hidden = true;
+      },
+      tapar() {
+        empezada = terminada = false;
+        puntero = ultimo = null;
+        canvas.style.touchAction = '';
+        canvas.classList.remove('fuera');
+        canvas.hidden = false;
+        pintar();
+      },
+    };
+  }
+
+  function iniciarRegalos() {
+    const regalos = Array.isArray(C.regalos) ? C.regalos : [];
+    const total = regalos.length;
+    const sala = $('#regalos');
+    if (!total) {
+      sala.hidden = true;
+      $('.nav-enlaces a[href="#regalos"]').parentElement.hidden = true;
+      return;
+    }
+
+    const lista = $('#regalosLista');
+    const guirnalda = $('#guirnalda');
+    const final = $('#regalosFinal');
+    const reiniciar = $('#regalosReiniciar');
+    const anuncio = $('#regalosAnuncio');
+    const CLAVE = 'cumpleBS-regalos-destapados';
+
+    // Se guarda el título y no la posición: así, si agregas o reordenas regalos,
+    // ninguno aparece destapado sin haberlo raspado.
+    const repetidos = new Map();
+    const claves = regalos.map((r) => {
+      const n = (repetidos.get(r.titulo) || 0) + 1;
+      repetidos.set(r.titulo, n);
+      return `${r.titulo}#${n}`;
+    });
+    const leer = () => {
+      try {
+        const guardados = JSON.parse(localStorage.getItem(CLAVE));
+        return Array.isArray(guardados) ? guardados.filter((c) => claves.includes(c)) : [];
+      } catch {
+        return [];
+      }
+    };
+    const guardar = () => {
+      try {
+        localStorage.setItem(CLAVE, JSON.stringify([...destapados]));
+      } catch {
+        /* sin almacenamiento disponible: solo dura esta visita */
+      }
+    };
+    const destapados = new Set(leer());
+
+    /* Guirnalda: a cada regalo le tocan los mismos bombillos */
+    const porRegalo = Math.max(1, Math.round((window.innerWidth < 600 ? 10 : 21) / total));
+    const bombillos = Array.from({ length: total * porRegalo }, (_, i) => {
+      const b = crear('span', 'bombillo');
+      const x = (i + 0.5) / (total * porRegalo);
+      const t = (x * 3) % 1; // posición dentro de cada una de las 3 ondas del cable
+      b.style.left = `${x * 100}%`;
+      b.style.top = `${8 + 128 * t * (1 - t)}px`;
+      guirnalda.append(b);
+      return b;
+    });
+
+    function actualizar() {
+      const n = destapados.size;
+      bombillos.forEach((b, i) => b.classList.toggle('encendido', i % total < n));
+      sala.style.setProperty('--luz', n / total);
+      guirnalda.setAttribute('aria-label', `${n} de ${total} regalos destapados`);
+      reiniciar.hidden = n === 0;
+    }
+
+    const tarjetas = regalos.map((r, i) => {
+      const tarjeta = crear('li', 'regalo');
+      const panel = crear('div', 'regalo-panel');
+      const contenido = crear('div', 'regalo-contenido');
+      if (r.emoji) {
+        const emoji = crear('span', 'regalo-emoji', r.emoji);
+        emoji.setAttribute('aria-hidden', 'true');
+        contenido.append(emoji);
+      }
+      contenido.append(crear('h3', 'regalo-titulo', r.titulo || ''));
+      if (r.detalle) contenido.append(crear('p', 'regalo-detalle', r.detalle));
+      contenido.setAttribute('aria-hidden', 'true');
+
+      const canvas = crear('canvas', 'regalo-lamina');
+      canvas.tabIndex = 0;
+      canvas.setAttribute('role', 'button');
+      canvas.setAttribute('aria-label', `Regalo ${i + 1}: raspa para destaparlo`);
+
+      panel.append(contenido, canvas);
+      tarjeta.append(panel);
+      lista.append(tarjeta);
+
+      const lamina = crearLamina(canvas, LAMINAS[i % LAMINAS.length], () => {
+        tarjeta.classList.add('destapado');
+        contenido.removeAttribute('aria-hidden');
+        anuncio.textContent = `${r.titulo}. ${r.detalle || ''}`;
+        destapados.add(claves[i]);
+        guardar();
+        actualizar();
+        if (destapados.size === total) {
+          setTimeout(() => {
+            final.hidden = false;
+            confeti.lanzar(180);
+          }, reducirMovimiento ? 0 : 700);
+        }
+      });
+      if (destapados.has(claves[i])) {
+        lamina.quitar();
+        contenido.removeAttribute('aria-hidden');
+      }
+      return { tarjeta, contenido, lamina };
+    });
+
+    reiniciar.addEventListener('click', () => {
+      if (!window.confirm('¿Volver a tapar todos los regalos?')) return;
+      destapados.clear();
+      guardar();
+      tarjetas.forEach(({ tarjeta, contenido, lamina }) => {
+        tarjeta.classList.remove('destapado');
+        contenido.setAttribute('aria-hidden', 'true');
+        lamina.tapar();
+      });
+      final.hidden = true;
+      anuncio.textContent = '';
+      actualizar();
+      lista.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    final.hidden = destapados.size !== total;
+    actualizar();
+  }
+
   /* ---------- Confeti ---------- */
   const confeti = (() => {
     const canvas = $('#confeti');
@@ -562,6 +878,7 @@
       particulas.forEach((p) => {
         p.fase += 0.05;
         p.x += p.vx + Math.sin(p.fase) * 0.9;
+        p.vy += p.gravedad || 0;
         p.y += p.vy;
         p.giro += p.vg;
         ctx.save();
@@ -606,13 +923,38 @@
           corazon: Math.random() < 0.25,
         });
       }
-      if (!animando) {
-        animando = true;
-        requestAnimationFrame(paso);
-      }
+      arrancar();
     }
 
-    return { lanzar };
+    // Pedacitos de lámina que caen al raspar una tarjeta
+    function migas(x, y, tonos) {
+      if (!ctx || reducirMovimiento || particulas.length > 320) return;
+      if (!animando) ajustar();
+      for (let i = 0; i < 2; i++) {
+        particulas.push({
+          x: x - 10 + Math.random() * 20,
+          y,
+          tam: 2.5 + Math.random() * 4,
+          vx: -1.2 + Math.random() * 2.4,
+          vy: -1.5 + Math.random() * 2,
+          gravedad: 0.25,
+          giro: Math.random() * 360,
+          vg: -8 + Math.random() * 16,
+          fase: Math.random() * Math.PI * 2,
+          color: tonos[Math.floor(Math.random() * tonos.length)],
+          corazon: false,
+        });
+      }
+      arrancar();
+    }
+
+    function arrancar() {
+      if (animando) return;
+      animando = true;
+      requestAnimationFrame(paso);
+    }
+
+    return { lanzar, migas };
   })();
 
   /* ---------- Arranque ---------- */
@@ -625,6 +967,7 @@
   pintarCarta();
   iniciarCarta();
   iniciarRazones();
+  iniciarRegalos();
   iniciarApariciones();
 
   $('#botonSorpresa').addEventListener('click', () => confeti.lanzar(120));

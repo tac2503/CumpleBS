@@ -140,6 +140,25 @@ window.CONTENIDO = {
   // Mensaje que aparece al descubrir todas las razones
   razonesFinal: "…y miles de razones más que no caben en esta página. ♥",
 
+  /* ---------- Sala de regalos ----------
+     Cada regalo es una tarjeta para raspar. Pon los que quieras.
+
+     titulo:  lo que hay detrás ("Te invito a comer")
+     detalle: (opcional) una frase corta debajo
+     emoji:   (opcional) dibujito de arriba
+  */
+  regalos: [
+    { emoji: "💄", titulo: "Te compro maquillaje", detalle: "Dime cuál quieres y es tuyo." },
+    { emoji: "👗", titulo: "Te compro ropa", detalle: "Tú escoges, yo te digo que te queda hermosa." },
+    { emoji: "🍝", titulo: "Te invito a comer", detalle: "Tú eliges el lugar." },
+    { emoji: "💐", titulo: "Te compro flores", detalle: "Las que más te gusten." },
+    { emoji: "🍿", titulo: "Noche de película", detalle: "Tú eliges y yo no me quejo." },
+    { emoji: "🍰", titulo: "Te compro un postre", detalle: "El que se te antoje." },
+  ],
+
+  // Mensaje que aparece al destapar todos los regalos
+  regalosFinal: "Todos son tuyos. Tú me dices por cuál empezamos.",
+
   /* ---------- Pie de página ---------- */
   pie: "Hecho con todo mi amor para ti",
 };

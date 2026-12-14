@@ -8,6 +8,7 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 - **Nuestra historia**: línea del tiempo que se abre con un botón y se recorre arrastrando con el mouse, con la rueda, con las flechas o deslizando el dedo.
 - **Tu carta**: un sobre que se abre al tocarlo y muestra la carta.
 - **Razones**: grilla de corazones numerados (pensada para 100). Al tocar uno, su razón aparece en una tarjeta destacada; también hay un botón "Una al azar". El avance se guarda en el navegador, así que puede seguir otro día.
+- **Sala de regalos**: tarjetas para raspar con el dedo o el mouse. Con cada regalo destapado se encienden luces en la sala. También se guarda el avance.
 
 ## Cómo personalizarla
 
@@ -19,6 +20,7 @@ Todo el contenido personal está en **[js/contenido.js](js/contenido.js)**:
 | Momentos de la línea del tiempo | `momentos` (agrega o quita los que quieras) |
 | La carta | `carta.parrafos` (un texto por párrafo) y `carta.firma` |
 | Razones | `razones` (cada texto es un corazón de la grilla) |
+| Regalos para raspar | `regalos` (título, detalle y emoji de cada tarjeta) y `regalosFinal` |
 
 Los títulos de cada sección ("Cada momento contigo", etc.) están en [index.html](index.html).
 
@@ -34,7 +36,7 @@ Ojo: GitHub Pages distingue mayúsculas de minúsculas, así que `Foto.JPG` y `f
 
 Abre `index.html` en el navegador, o usa la extensión **Live Server** de VS Code para que se recargue sola al guardar.
 
-Las razones que descubras mientras pruebas quedan guardadas solo en tu navegador (no en el de ella). Para dejarlas ocultas otra vez usa "Volver a empezar desde cero", debajo de los corazones.
+Las razones y los regalos que descubras mientras pruebas quedan guardados solo en tu navegador (no en el de ella). Para ocultarlos otra vez usa "Volver a empezar desde cero", debajo de los corazones, y "Volver a tapar los regalos", debajo de las tarjetas.
 
 ## Publicar en GitHub Pages
 
