@@ -14,6 +14,22 @@
 
 window.CONTENIDO = {
 
+  /* ---------- Cuenta regresiva ----------
+     Tapa toda la página hasta la fecha de apertura y después se abre sola.
+
+     abre:  fecha y hora exactas. La "Z" del final es la hora de Canarias en
+            invierno, así que esto es el 31 de diciembre a las 12:00 a. m.
+            en Adeje y el 30 de diciembre a las 7:00 p. m. en Colombia.
+     clave: para entrar antes, agrega ?ver=tomas al final de la dirección.
+  */
+  espera: {
+    abre: "2026-12-31T00:00:00Z",
+    clave: "tomas",
+    antes: "Brianna, ya casi es",
+    titulo: "Tu cumpleaños",
+    mensaje: "Te preparé algo. Se abre el 31 de diciembre a las 12:00 a. m. en punto.",
+  },
+
   /* ---------- Portada ---------- */
   nombre: "Brianna",
   apellido: "Seecomar",
@@ -90,11 +106,37 @@ window.CONTENIDO = {
     emoji: "💞",
   },
 
+  /* ---------- Nuestra distancia ----------
+     El globo con los dos. Las horas, los kilómetros y los días se calculan solos.
+
+     lat y lon:  coordenadas de cada uno (las tuyas son las de Bogotá; cámbialas
+                 si estás en otra ciudad, en Google Maps salen con clic derecho)
+     zona:       de aquí sale la hora de cada lugar
+     encuentro:  el día que se ven, en formato "año-mes-día"
+     cuando:     cómo se lee esa fecha debajo de los días
+     texto:      {horas} se cambia por la diferencia de horas de ese momento
+     llego:      lo que aparece cuando ya no faltan días
+  */
+  distancia: {
+    yo: { lugar: "Colombia", lat: 4.711, lon: -74.072, zona: "America/Bogota" },
+    ella: { lugar: "Adeje", lat: 28.1227, lon: -16.726, zona: "Atlantic/Canary" },
+    encuentro: "2027-06-01",
+    cuando: "en junio de 2027",
+    texto: "Vivimos con {horas} horas de diferencia, pero siempre hay algo mío viajando hacia ti.",
+    llego: "Ya llegó nuestro junio",
+  },
+
   /* ---------- Carta ----------
      Reemplaza estos párrafos por tu propia carta.
      Cada texto entre comillas es un párrafo.
+
+     audio: tu voz leyendo la carta. Guarda la grabación en la carpeta audio/
+            y escribe aquí su nombre exacto. Sirve en mp3 o m4a. Mientras el
+            archivo no exista, a ella no le aparece el reproductor.
   */
   carta: {
+    audio: "audio/carta.mp3",
+    audioTitulo: "Escúchala con mi voz",
     saludo: "Mi querida Brianna:",
     parrafos: [
       "Hoy es tu día, y quería regalarte algo que no se pudiera envolver: un pedacito de todo lo que siento por ti.",

@@ -15,9 +15,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/contenido.js"></script>
+  <script>
+    // Decide si toca mostrar la cuenta regresiva antes de pintar nada, para que
+    // la página no se alcance a ver ni un instante
+    (() => {
+      const raiz = document.documentElement;
+      const espera = (window.CONTENIDO || {}).espera || {};
+      const clave = new URLSearchParams(location.search).get('ver');
+      raiz.classList.add('js');
+      if (espera.clave && clave === espera.clave) raiz.classList.add('vista-previa');
+      else if (Date.now() < Date.parse(espera.abre)) raiz.classList.add('en-espera');
+    })();
+  </script>
 </head>
 <body>
+
+  <!-- ===================== CUENTA REGRESIVA =====================
+       Tapa toda la página hasta la fecha de apertura -->
+  <div class="espera" id="espera">
+    <div class="corazones" aria-hidden="true"></div>
+    <div class="espera-contenido">
+      <p class="portada-antes" data-contenido="espera.antes"></p>
+      <h1 class="espera-titulo" data-contenido="espera.titulo"></h1>
+      <div class="espera-reloj" role="timer">
+        <p><strong data-unidad="86400"></strong><span>días</span></p>
+        <p><strong data-unidad="3600"></strong><span>horas</span></p>
+        <p><strong data-unidad="60"></strong><span>minutos</span></p>
+        <p><strong data-unidad="1"></strong><span>segundos</span></p>
+      </div>
+      <p class="espera-mensaje" data-contenido="espera.mensaje"></p>
+    </div>
+  </div>
 
   <!-- ===================== NAVEGACIÓN ===================== -->
   <nav class="nav" aria-label="Secciones">
@@ -28,6 +57,7 @@
     <ul class="nav-enlaces" id="navEnlaces">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#historia">Nuestra historia</a></li>
+      <li><a href="#distancia">Distancia</a></li>
       <li><a href="#carta">Tu carta</a></li>
       <li><a href="#razones">Razones</a></li>
       <li><a href="#deseos">Deseos</a></li>
@@ -94,6 +124,30 @@
       </div>
     </section>
 
+    <!-- ===================== DISTANCIA ===================== -->
+    <section class="seccion distancia" id="distancia">
+      <svg class="seccion-ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 H1440 V40 C1200,100 960,20 720,64 C480,108 240,14 0,70 Z"/>
+      </svg>
+
+      <div class="distancia-layout">
+        <div class="seccion-cabecera aparecer">
+          <p class="seccion-etiqueta">Nuestra distancia</p>
+          <h2 class="seccion-titulo"><span id="distanciaKm"></span> km entre tú y yo</h2>
+          <p class="seccion-texto" id="distanciaTexto"></p>
+        </div>
+
+        <!-- El mundo lo dibuja js/globo.js; las horas las actualiza js/main.js -->
+        <div class="globo">
+          <canvas id="globo" role="img" aria-label="Un globo terráqueo con nosotros dos, cada uno en su país, unidos por una línea"></canvas>
+          <p class="globo-lugar" id="lugarYo"><span data-contenido="distancia.yo.lugar"></span><strong></strong></p>
+          <p class="globo-lugar" id="lugarElla"><span data-contenido="distancia.ella.lugar"></span><strong></strong></p>
+        </div>
+
+        <p class="distancia-dias aparecer" id="distanciaDias"><strong></strong><span></span><em data-contenido="distancia.cuando"></em></p>
+      </div>
+    </section>
+
     <!-- ===================== CARTA ===================== -->
     <section class="seccion seccion-carta" id="carta">
       <div class="seccion-cabecera aparecer">
@@ -113,6 +167,20 @@
       </div>
 
       <article class="carta" id="cartaPapel" tabindex="-1" hidden>
+        <!-- Mi voz leyendo la carta (el archivo se elige en carta.audio de js/contenido.js) -->
+        <div class="voz" id="voz" hidden>
+          <button class="voz-boton" type="button" id="vozBoton" aria-label="Escuchar la carta">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path class="voz-play" d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.6-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/>
+              <path class="voz-pausa" d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z"/>
+            </svg>
+          </button>
+          <div class="voz-centro">
+            <p class="voz-titulo" id="vozTitulo" data-contenido="carta.audioTitulo"></p>
+            <input class="voz-avance" type="range" id="vozAvance" min="0" max="1000" value="0" aria-label="Avance del audio">
+          </div>
+          <span class="voz-tiempo" id="vozTiempo">0:00</span>
+        </div>
         <p class="carta-saludo" data-contenido="carta.saludo"></p>
         <div class="carta-cuerpo" id="cartaCuerpo"></div>
         <p class="carta-despedida" data-contenido="carta.despedida"></p>
@@ -159,7 +227,7 @@
 
     <!-- ===================== DESEOS ===================== -->
     <section class="seccion deseos" id="deseos">
-      <svg class="deseos-ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="seccion-ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,0 H1440 V52 C1200,108 960,12 720,60 C480,108 240,5 0,58 Z"/>
       </svg>
 
@@ -260,7 +328,9 @@
 
   <canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
 
-  <script src="js/contenido.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/personajes.js"></script>
+  <script src="js/globo.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

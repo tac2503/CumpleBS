@@ -53,10 +53,48 @@
     });
   }
 
-  /* ---------- Corazones flotantes de la portada ---------- */
-  function crearCorazones() {
+  /* ---------- Cuenta regresiva ----------
+     El <head> ya decidió si hay que esperar (clase en-espera). Mientras tanto
+     nada de la página arranca; al llegar la hora se llama a abrir(). */
+  function iniciarEspera(abrir) {
+    const raiz = document.documentElement;
+    const zona = $('#espera');
+    if (!raiz.classList.contains('en-espera')) {
+      zona.remove();
+      abrir();
+      return;
+    }
+
+    crearCorazones($('.corazones', zona));
+    const meta = Date.parse(C.espera.abre);
+    const numeros = $$('[data-unidad]', zona);
+    let reloj;
+
+    const contar = () => {
+      const faltan = Math.max(0, Math.ceil((meta - Date.now()) / 1000));
+      let resto = faltan;
+      numeros.forEach((el) => {
+        const unidad = Number(el.dataset.unidad);
+        const valor = Math.floor(resto / unidad);
+        resto %= unidad;
+        el.textContent = unidad === 86400 ? valor : String(valor).padStart(2, '0');
+        // Al final quedan solo los minutos, y después solo los segundos
+        el.parentElement.hidden = unidad > 1 && faltan < unidad;
+      });
+      if (faltan) return;
+      clearInterval(reloj);
+      raiz.classList.remove('en-espera');
+      zona.classList.add('abierta');
+      setTimeout(() => zona.remove(), 1600);
+      abrir();
+    };
+    reloj = setInterval(contar, 250);
+    contar();
+  }
+
+  /* ---------- Corazones flotantes ---------- */
+  function crearCorazones(contenedor) {
     if (reducirMovimiento) return;
-    const contenedor = $('.corazones');
     const cantidad = window.innerWidth < 600 ? 14 : 24;
     for (let i = 0; i < cantidad; i++) {
       const c = crear('span', 'corazon-flotante', Math.random() < 0.8 ? '♥' : '✦');
@@ -383,6 +421,63 @@
     actualizarProgreso();
   }
 
+  /* ---------- Nuestra distancia ---------- */
+  // Fecha cuyos campos UTC son los del reloj de pared en esa zona horaria
+  const enZona = (zona) =>
+    new Date(`${new Date().toLocaleString('sv-SE', { timeZone: zona }).replace(' ', 'T')}Z`);
+
+  function kilometrosEntre(a, b) {
+    const rad = Math.PI / 180;
+    const h =
+      Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2;
+    return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)));
+  }
+
+  function iniciarDistancia() {
+    const datos = C.distancia;
+    if (!datos) {
+      ocultarSeccion('distancia');
+      return;
+    }
+    const { yo, ella } = datos;
+    const poner = (el, texto) => {
+      if (el.textContent !== texto) el.textContent = texto;
+    };
+    const hora = (fecha) => {
+      const h = fecha.getUTCHours();
+      const minutos = String(fecha.getUTCMinutes()).padStart(2, '0');
+      return `${h % 12 || 12}:${minutos} ${h < 12 ? 'a.' : 'p.'}\u00a0m.`;
+    };
+
+    const actualizar = () => {
+      const aqui = enZona(yo.zona);
+      const alla = enZona(ella.zona);
+      poner($('#lugarYo strong'), hora(aqui));
+      poner($('#lugarElla strong'), hora(alla));
+      poner($('#distanciaTexto'), datos.texto.replace('{horas}', Math.round(Math.abs(alla - aqui) / 36e5)));
+
+      // Días de calendario, contados con la fecha de ella
+      const dias = Math.ceil((Date.parse(datos.encuentro) - alla) / 864e5);
+      const zona = $('#distanciaDias');
+      zona.classList.toggle('llego', dias <= 0);
+      poner($('strong', zona), dias > 0 ? String(dias) : datos.llego);
+      poner($('span', zona), dias > 0 ? (dias === 1 ? 'día para vernos' : 'días para vernos') : '');
+      $('em', zona).hidden = dias <= 0;
+    };
+    actualizar();
+    setInterval(actualizar, 1000);
+
+    $('#distanciaKm').textContent = kilometrosEntre(yo, ella).toLocaleString('es-CO');
+    window.crearGlobo($('#globo'), {
+      yo,
+      ella,
+      etiquetaYo: $('#lugarYo'),
+      etiquetaElla: $('#lugarElla'),
+      quieto: reducirMovimiento,
+    });
+  }
+
   /* ---------- Carta ---------- */
   function pintarCarta() {
     const cuerpo = $('#cartaCuerpo');
@@ -390,7 +485,73 @@
     parrafos.forEach((texto) => cuerpo.append(crear('p', null, texto)));
   }
 
+  // Reproductor con la grabación de la carta. Si el archivo todavía no existe no
+  // se muestra, salvo en la vista previa, donde avisa qué falta.
+  function iniciarVoz() {
+    const { audio: ruta } = C.carta || {};
+    const zona = $('#voz');
+    if (!ruta) return null;
+
+    const audio = new Audio();
+    const boton = $('#vozBoton');
+    const avance = $('#vozAvance');
+    const tiempo = $('#vozTiempo');
+    const enMinutos = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const conDuracion = () => Number.isFinite(audio.duration) && audio.duration > 0;
+
+    const pintar = () => {
+      const parte = conDuracion() ? audio.currentTime / audio.duration : 0;
+      avance.value = parte * 1000;
+      avance.style.setProperty('--parte', `${parte * 100}%`);
+      avance.setAttribute('aria-valuetext', enMinutos(audio.currentTime));
+      // Sin empezar muestra cuánto dura; sonando, por dónde va
+      tiempo.textContent = enMinutos(audio.currentTime || (conDuracion() ? audio.duration : 0));
+    };
+    const estado = () => {
+      const suena = !audio.paused && !audio.error;
+      zona.classList.toggle('sonando', suena);
+      boton.setAttribute('aria-label', suena ? 'Pausar' : 'Escuchar la carta');
+    };
+
+    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach((e) => audio.addEventListener(e, pintar));
+    ['play', 'pause', 'ended'].forEach((e) => audio.addEventListener(e, estado));
+    audio.addEventListener('ended', () => (audio.currentTime = 0));
+    audio.addEventListener('error', () => {
+      // Ya había cargado: se cayó la conexión, no falta el archivo
+      if (conDuracion()) {
+        estado();
+        return;
+      }
+      zona.hidden = !document.documentElement.classList.contains('vista-previa');
+      zona.classList.add('falta');
+      boton.disabled = avance.disabled = true;
+      $('#vozTitulo').textContent = `Aquí va tu voz: falta el archivo ${ruta}`;
+    });
+
+    boton.addEventListener('click', () => {
+      if (audio.error) {
+        const iba = audio.currentTime;
+        audio.load();
+        audio.currentTime = iba;
+        audio.play().catch(() => {});
+      } else if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+    avance.addEventListener('input', () => {
+      if (conDuracion()) audio.currentTime = (avance.value / 1000) * audio.duration;
+    });
+
+    zona.hidden = false;
+    audio.preload = 'metadata';
+    audio.src = ruta;
+    return audio;
+  }
+
   function iniciarCarta() {
+    const voz = iniciarVoz();
     const zona = $('#sobreZona');
     const sobre = $('#sobre');
     const carta = $('#cartaPapel');
@@ -414,6 +575,7 @@
 
     cerrar.addEventListener('click', () => {
       clearTimeout(temporizador);
+      if (voz) voz.pause();
       carta.classList.remove('visible');
       carta.hidden = true;
       sobre.classList.remove('abierto');
@@ -1074,18 +1236,32 @@
 
   /* ---------- Arranque ---------- */
   pintarTextos();
-  crearCorazones();
-  iniciarNav();
-  pintarLineaTiempo();
-  iniciarLineaTiempo();
-  iniciarVisor();
-  pintarCarta();
-  iniciarCarta();
-  iniciarRazones();
-  iniciarDeseos();
-  iniciarRegalos();
-  iniciarApariciones();
+  iniciarEspera(() => {
+    // Cada parte arranca por separado: si una falla, las demás siguen funcionando
+    [
+      () => crearCorazones($('.portada .corazones')),
+      iniciarNav,
+      pintarLineaTiempo,
+      iniciarLineaTiempo,
+      iniciarVisor,
+      iniciarDistancia,
+      pintarCarta,
+      iniciarCarta,
+      iniciarRazones,
+      iniciarDeseos,
+      iniciarRegalos,
+      iniciarApariciones,
+    ].forEach((parte) => {
+      try {
+        parte();
+      } catch (error) {
+        console.error(error);
+      }
+    });
 
-  $('#botonSorpresa').addEventListener('click', () => confeti.lanzar(120));
-  window.addEventListener('load', () => setTimeout(() => confeti.lanzar(140), 600));
+    $('#botonSorpresa').addEventListener('click', () => confeti.lanzar(120));
+    const bienvenida = () => setTimeout(() => confeti.lanzar(140), 600);
+    if (document.readyState === 'complete') bienvenida();
+    else window.addEventListener('load', bienvenida);
+  });
 })();
