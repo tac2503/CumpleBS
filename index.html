@@ -30,6 +30,7 @@
       <li><a href="#historia">Nuestra historia</a></li>
       <li><a href="#carta">Tu carta</a></li>
       <li><a href="#razones">Razones</a></li>
+      <li><a href="#deseos">Deseos</a></li>
       <li><a href="#regalos">Regalos</a></li>
     </ul>
   </nav>
@@ -153,6 +154,68 @@
 
       <p class="razones-reiniciar-zona">
         <button class="razones-reiniciar" type="button" id="razonesReiniciar" hidden>Volver a empezar desde cero</button>
+      </p>
+    </section>
+
+    <!-- ===================== DESEOS ===================== -->
+    <section class="seccion deseos" id="deseos">
+      <svg class="deseos-ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 H1440 V52 C1200,108 960,12 720,60 C480,108 240,5 0,58 Z"/>
+      </svg>
+
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Sopla las velas</p>
+        <h2 class="seccion-titulo"><span id="deseosCantidad"></span> deseos para tus <span data-contenido="edad"></span></h2>
+      </div>
+
+      <div class="aparecer">
+        <p class="deseo-texto" id="deseoTexto" aria-live="polite"></p>
+
+        <!-- Las velas las pone js/main.js encima de este dibujo -->
+        <div class="pastel" id="pastel">
+          <svg class="pastel-dibujo" viewBox="0 0 360 366" aria-hidden="true">
+            <defs>
+              <linearGradient id="pastelSombra"><stop offset="0" stop-color="#420c20" stop-opacity=".38"/><stop offset=".22" stop-color="#420c20" stop-opacity="0"/><stop offset=".7" stop-color="#420c20" stop-opacity="0"/><stop offset="1" stop-color="#420c20" stop-opacity=".45"/></linearGradient>
+              <radialGradient id="velaHalo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset=".45" stop-color="#ffc766" stop-opacity=".3"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>
+              <linearGradient id="velaLlama" x2="0" y2="1"><stop offset="0" stop-color="#ff9d3c"/><stop offset="1" stop-color="#ffd874"/></linearGradient>
+              <pattern id="velaDorada" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path fill="#fffaf6" d="M0 0h7v7H0z"/><path fill="#d4af72" d="M0 0h7v3H0z"/></pattern>
+              <pattern id="velaVino" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path fill="#fffaf6" d="M0 0h7v7H0z"/><path fill="#8f2550" d="M0 0h7v3H0z"/></pattern>
+            </defs>
+            <ellipse class="plato-sombra" cx="180" cy="350" rx="170" ry="12"/>
+            <ellipse class="plato-borde" cx="180" cy="339" rx="179" ry="17"/>
+            <ellipse class="plato" cx="180" cy="336" rx="178" ry="16"/>
+          <g class="piso piso-abajo">
+            <path class="piso-cuerpo" d="M14,234V326A166,16 0 0 0 346,326V234Z"/>
+            <path class="piso-sombra" d="M14,234V326A166,16 0 0 0 346,326V234Z"/>
+            <path class="piso-perlas" d="M17,324A163,16 0 0 0 343,324"/>
+            <path class="piso-glaseado" d="M14,234V258.5A6.6,6.6 0 0 0 27.2,258.5V246.1A4,4 0 0 1 35.3,246.1V254.9A6.6,6.6 0 0 0 48.4,254.9V249.2A4,4 0 0 1 56.5,249.2V271.4A6.6,6.6 0 0 0 69.7,271.4V251.3A4,4 0 0 1 77.8,251.3V256.1A6.6,6.6 0 0 0 90.9,256.1V252.7A4,4 0 0 1 99,252.7V262.3A6.6,6.6 0 0 0 112.2,262.3V253.8A4,4 0 0 1 120.3,253.8V256.2A6.6,6.6 0 0 0 133.5,256.2V254.5A4,4 0 0 1 141.5,254.5V259.7A6.6,6.6 0 0 0 154.7,259.7V254.9A4,4 0 0 1 162.8,254.9V256A6.6,6.6 0 0 0 176,256V255A4,4 0 0 1 184,255V258A6.6,6.6 0 0 0 197.2,258V254.9A4,4 0 0 1 205.3,254.9V256.7A6.6,6.6 0 0 0 218.5,256.7V254.5A4,4 0 0 1 226.5,254.5V260.2A6.6,6.6 0 0 0 239.7,260.2V253.8A4,4 0 0 1 247.8,253.8V256.3A6.6,6.6 0 0 0 261,256.3V252.7A4,4 0 0 1 269.1,252.7V261.1A6.6,6.6 0 0 0 282.2,261.1V251.3A4,4 0 0 1 290.3,251.3V269.4A6.6,6.6 0 0 0 303.5,269.4V249.2A4,4 0 0 1 311.6,249.2V253.9A6.6,6.6 0 0 0 324.7,253.9V246.1A4,4 0 0 1 332.8,246.1V257.5A6.6,6.6 0 0 0 346,257.5V234A166,16 0 0 0 14,234Z"/>
+            <ellipse class="piso-tapa" cx="180" cy="234" rx="161" ry="13.5"/>
+          </g>
+          <g class="piso piso-medio">
+            <path class="piso-cuerpo" d="M54,148V236A126,13 0 0 0 306,236V148Z"/>
+            <path class="piso-sombra" d="M54,148V236A126,13 0 0 0 306,236V148Z"/>
+            <path class="piso-perlas" d="M57,234A123,13 0 0 0 303,234"/>
+            <path class="piso-glaseado" d="M54,148V166.2A6.7,6.7 0 0 0 67.4,166.2V159.6A4.1,4.1 0 0 1 75.7,159.6V180.2A6.7,6.7 0 0 0 89.1,180.2V162.4A4.1,4.1 0 0 1 97.4,162.4V168.4A6.7,6.7 0 0 0 110.8,168.4V164.1A4.1,4.1 0 0 1 119.1,164.1V177.7A6.7,6.7 0 0 0 132.5,177.7V165.2A4.1,4.1 0 0 1 140.7,165.2V169.6A6.7,6.7 0 0 0 154.2,169.6V165.8A4.1,4.1 0 0 1 162.4,165.8V187A6.7,6.7 0 0 0 175.9,187V166A4.1,4.1 0 0 1 184.1,166V174A6.7,6.7 0 0 0 197.6,174V165.8A4.1,4.1 0 0 1 205.8,165.8V180.6A6.7,6.7 0 0 0 219.3,180.6V165.2A4.1,4.1 0 0 1 227.5,165.2V168.7A6.7,6.7 0 0 0 240.9,168.7V164.1A4.1,4.1 0 0 1 249.2,164.1V175.4A6.7,6.7 0 0 0 262.6,175.4V162.4A4.1,4.1 0 0 1 270.9,162.4V181.2A6.7,6.7 0 0 0 284.3,181.2V159.6A4.1,4.1 0 0 1 292.6,159.6V163.2A6.7,6.7 0 0 0 306,163.2V148A126,13 0 0 0 54,148Z"/>
+            <ellipse class="piso-tapa" cx="180" cy="148" rx="121" ry="10.5"/>
+          </g>
+          <g class="piso piso-arriba">
+            <path class="piso-cuerpo" d="M96,72V150A84,10 0 0 0 264,150V72Z"/>
+            <path class="piso-sombra" d="M96,72V150A84,10 0 0 0 264,150V72Z"/>
+            <path class="piso-perlas" d="M99,148A81,10 0 0 0 261,148"/>
+            <path class="piso-glaseado" d="M96,72V86A6.8,6.8 0 0 0 109.7,86V83.2A4.2,4.2 0 0 1 118,83.2V99.5A6.8,6.8 0 0 0 131.7,99.5V85.5A4.2,4.2 0 0 1 140.1,85.5V89.2A6.8,6.8 0 0 0 153.8,89.2V86.6A4.2,4.2 0 0 1 162.1,86.6V97.9A6.8,6.8 0 0 0 175.8,97.9V87A4.2,4.2 0 0 1 184.2,87V105.9A6.8,6.8 0 0 0 197.9,105.9V86.6A4.2,4.2 0 0 1 206.2,86.6V90.2A6.8,6.8 0 0 0 219.9,90.2V85.5A4.2,4.2 0 0 1 228.3,85.5V97.5A6.8,6.8 0 0 0 242,97.5V83.2A4.2,4.2 0 0 1 250.3,83.2V88A6.8,6.8 0 0 0 264,88V72A84,10 0 0 0 96,72Z"/>
+            <ellipse class="piso-tapa" cx="180" cy="72" rx="79" ry="7.5"/>
+          </g>
+            <text class="pastel-texto" x="180" y="311" text-anchor="middle">Felices <tspan data-contenido="edad"></tspan></text>
+          </svg>
+        </div>
+
+        <p class="deseos-estado" id="deseosEstado"></p>
+      </div>
+
+      <p class="deseos-final" id="deseosFinal" data-contenido="deseosFinal" hidden></p>
+
+      <p class="razones-reiniciar-zona">
+        <button class="razones-reiniciar" type="button" id="deseosReiniciar" hidden>Volver a encender las velas</button>
       </p>
     </section>
 

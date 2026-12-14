@@ -17,6 +17,7 @@ window.CONTENIDO = {
   /* ---------- Portada ---------- */
   nombre: "Brianna",
   apellido: "Seecomar",
+  edad: "18",
 
   portada: {
     antes: "Hoy celebro la vida de",
@@ -139,6 +140,34 @@ window.CONTENIDO = {
 
   // Mensaje que aparece al descubrir todas las razones
   razonesFinal: "…y miles de razones más que no caben en esta página. ♥",
+
+  /* ---------- Deseos (las velas del pastel) ----------
+     Cada deseo es una vela. Salen en este orden sin importar qué vela toque
+     ella primero, así que el último de la lista siempre sale de último.
+  */
+  deseos: [
+    "Que este año te rías hasta que te duela la barriga, por lo menos una vez a la semana.",
+    "Que nunca pierdas esa forma tuya de ver el mundo.",
+    "Que encuentres algo que te guste tanto que se te olvide mirar la hora.",
+    "Que cuando dudes de ti, te acuerdes de todo lo que ya superaste.",
+    "Que la distancia entre tú y yo sea cada vez más corta.",
+    "Que tu empatía te alcance también para tratarte bien a ti.",
+    "Que te equivoques sin miedo y después me lo cuentes muerta de risa.",
+    "Que conozcas ese lugar con el que siempre has soñado.",
+    "Que los días malos sean pocos, y que en esos me llames a mí primero.",
+    "Que nadie te haga sentir que eres demasiado.",
+    "Que nunca se te acaben las historias y las ocurrencias.",
+    "Que descanses sin sentir culpa.",
+    "Que aprendas algo nuevo solo porque te dio curiosidad.",
+    "Que siempre haya alguien que te escuche tan bien como escuchas tú.",
+    "Que crecer no te quite las ganas de jugar.",
+    "Que la gente que quieres esté sana y cerquita.",
+    "Que celebremos juntos muchos cumpleaños más.",
+    "Que se te cumpla lo que vas a pedir ahora.",
+  ],
+
+  // Mensaje que aparece a oscuras, al apagar la última vela
+  deseosFinal: "Ahora cierra los ojos y pide el tuyo.",
 
   /* ---------- Sala de regalos ----------
      Cada regalo es una tarjeta para raspar. Pon los que quieras.

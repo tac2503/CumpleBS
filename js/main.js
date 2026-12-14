@@ -18,6 +18,31 @@
     return el;
   }
 
+  // Listas guardadas en el navegador, para no perder el avance al recargar
+  const memoria = (clave) => ({
+    leer() {
+      try {
+        const guardado = JSON.parse(localStorage.getItem(clave));
+        return Array.isArray(guardado) ? guardado : [];
+      } catch {
+        return [];
+      }
+    },
+    guardar(lista) {
+      try {
+        localStorage.setItem(clave, JSON.stringify([...lista]));
+      } catch {
+        /* sin almacenamiento disponible: el avance solo dura esta visita */
+      }
+    },
+  });
+
+  // Una sección sin contenido desaparece junto con su enlace del menú
+  function ocultarSeccion(id) {
+    $(`#${id}`).hidden = true;
+    $(`.nav-enlaces a[href="#${id}"]`).parentElement.hidden = true;
+  }
+
   /* ---------- Textos simples (atributo data-contenido="ruta.al.texto") ---------- */
   function pintarTextos() {
     $$('[data-contenido]').forEach((el) => {
@@ -414,29 +439,14 @@
     const final = $('#razonesFinal');
     const reiniciar = $('#razonesReiniciar');
     const azar = $('#razonAzar');
-    const CLAVE = 'cumpleBS-razones-vistas';
+    const guardado = memoria('cumpleBS-razones-vistas');
 
     $('#razonesCantidad').textContent = total;
     // 100 razones → 10 columnas; con menos razones la grilla se ajusta sola
     grid.style.setProperty('--columnas', Math.min(10, Math.max(3, Math.ceil(Math.sqrt(total)))));
 
-    const leer = () => {
-      try {
-        const guardadas = JSON.parse(localStorage.getItem(CLAVE));
-        return Array.isArray(guardadas) ? guardadas.filter((i) => Number.isInteger(i) && i >= 0 && i < total) : [];
-      } catch {
-        return [];
-      }
-    };
-    const guardar = () => {
-      try {
-        localStorage.setItem(CLAVE, JSON.stringify([...vistas]));
-      } catch {
-        /* sin almacenamiento disponible: el avance solo dura esta visita */
-      }
-    };
-
-    const vistas = new Set(leer());
+    const vistas = new Set(guardado.leer().filter((i) => Number.isInteger(i) && i >= 0 && i < total));
+    const guardar = () => guardado.guardar(vistas);
     let activa = -1;
 
     const reproducir = (el, clase) => {
@@ -536,6 +546,129 @@
     final.hidden = !(total > 0 && vistas.size === total);
     mensajeInicial();
     actualizarContador();
+  }
+
+  /* ---------- Deseos ----------
+     Un pastel con una vela por deseo. Cada vela apagada oscurece un poco la
+     sección; con la última queda a oscuras y aparece el mensaje final. */
+  function iniciarDeseos() {
+    const deseos = Array.isArray(C.deseos) ? C.deseos : [];
+    const total = deseos.length;
+    if (!total) return ocultarSeccion('deseos');
+
+    const seccion = $('#deseos');
+    const pastel = $('#pastel');
+    const texto = $('#deseoTexto');
+    const estado = $('#deseosEstado');
+    const final = $('#deseosFinal');
+    const reiniciar = $('#deseosReiniciar');
+    const guardado = memoria('cumpleBS-velas-apagadas');
+    let temporizador;
+
+    $('#deseosCantidad').textContent = total;
+
+    // Velas en el orden en que se apagaron: la primera apagada muestra el primer
+    // deseo, la segunda el segundo... sin importar cuál haya tocado.
+    const apagadas = [...new Set(guardado.leer())].filter((i) => Number.isInteger(i) && i >= 0 && i < total);
+
+    /* Velas repartidas en los tres pisos (medidas en unidades del dibujo, 360 x 366) */
+    const abajo = Math.ceil((total * 8) / 18);
+    const medio = Math.round((total * 6) / 18);
+    const filas = [
+      { n: total - abajo - medio, y: 72, rx: 84, ry: 10 },
+      { n: medio, y: 148, rx: 126, ry: 13 },
+      { n: abajo, y: 234, rx: 166, ry: 16 },
+    ];
+    const ANCHO = 41;
+    const ALTO = 68;
+    const velas = filas.flatMap(({ n, y, rx, ry }) =>
+      Array.from({ length: n }, (_, k) => {
+        const alcance = rx - 20;
+        const dx = n > 1 ? -alcance + (2 * alcance * k) / (n - 1) : 0;
+        const base = y + ry * 0.75 * Math.sqrt(1 - (dx / rx) ** 2); // siguen la curva del borde
+        const vela = crear('button', 'vela');
+        vela.type = 'button';
+        vela.style.left = `${((180 + dx - ANCHO / 2) / 360) * 100}%`;
+        vela.style.top = `${((base - ALTO + 2) / 366) * 100}%`;
+        vela.style.setProperty('--ritmo', `${-Math.random() * 2}s`);
+        vela.innerHTML = `
+          <svg viewBox="0 0 41 68" aria-hidden="true">
+            <path class="vela-humo" d="M20.5 22c-6-5 5-9 0-15s5-9 0-15 4-8 1-13"/>
+            <path d="M16.500 30a4 1.600 0 0 1 8 0v34.500a4 1.800 0 0 1-8 0z" fill="url(#${k % 2 ? 'velaVino' : 'velaDorada'})"/>
+            <path class="vela-mecha" d="M20.500 29.500v-6"/>
+            <g class="vela-llama">
+              <circle cx="20.500" cy="17" r="19" fill="url(#velaHalo)"/>
+              <path d="M20.500 3c3.800 6 6.300 9.500 6.300 14.200a6.300 6.300 0 0 1-12.600 0c0-4.700 2.500-8.200 6.300-14.200z" fill="url(#velaLlama)"/>
+              <path d="M20.500 11.500c2 3.200 3.300 5 3.300 7.500a3.300 3.300 0 0 1-6.600 0c0-2.500 1.300-4.300 3.300-7.500z" fill="#fff8dc"/>
+            </g>
+          </svg>`;
+        pastel.append(vela);
+        return vela;
+      })
+    );
+
+    function marcar(i) {
+      const turno = apagadas.indexOf(i);
+      velas[i].classList.toggle('apagada', turno >= 0);
+      velas[i].setAttribute('aria-label', turno >= 0 ? `Deseo ${turno + 1}, vela apagada` : `Vela ${i + 1}, encendida`);
+    }
+
+    function mostrar(i) {
+      texto.textContent = deseos[apagadas.indexOf(i)];
+      texto.classList.remove('entra');
+      void texto.offsetWidth; // reinicia la animación
+      texto.classList.add('entra');
+    }
+
+    function actualizar() {
+      const n = total - apagadas.length;
+      seccion.style.setProperty('--velas', n / total);
+      seccion.classList.toggle('a-oscuras', n === 0);
+      estado.textContent = n === 1 ? 'Queda 1 vela encendida' : `Quedan ${n} velas encendidas`;
+      estado.hidden = n === 0;
+      reiniciar.hidden = n === total;
+    }
+
+    const instruccion = () => {
+      texto.textContent = 'Toca una vela para apagarla. Cada una guarda un deseo mío para ti.';
+    };
+
+    velas.forEach((vela, i) => {
+      marcar(i);
+      vela.addEventListener('click', () => {
+        const nueva = !apagadas.includes(i);
+        if (nueva) {
+          apagadas.push(i);
+          guardado.guardar(apagadas);
+          marcar(i);
+          actualizar();
+          // Deja leer el último deseo antes de pedirle el suyo
+          if (apagadas.length === total) {
+            temporizador = setTimeout(() => {
+              final.hidden = false;
+            }, 2600);
+          }
+        }
+        mostrar(i);
+      });
+    });
+
+    reiniciar.addEventListener('click', () => {
+      if (!window.confirm('¿Volver a encender todas las velas?')) return;
+      clearTimeout(temporizador);
+      apagadas.length = 0;
+      guardado.guardar(apagadas);
+      velas.forEach((_, i) => marcar(i));
+      final.hidden = true;
+      instruccion();
+      actualizar();
+      texto.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    actualizar();
+    final.hidden = apagadas.length !== total;
+    if (apagadas.length === total) texto.textContent = deseos[total - 1];
+    else instruccion();
   }
 
   /* ---------- Sala de regalos ----------
@@ -734,18 +867,14 @@
     const regalos = Array.isArray(C.regalos) ? C.regalos : [];
     const total = regalos.length;
     const sala = $('#regalos');
-    if (!total) {
-      sala.hidden = true;
-      $('.nav-enlaces a[href="#regalos"]').parentElement.hidden = true;
-      return;
-    }
+    if (!total) return ocultarSeccion('regalos');
 
     const lista = $('#regalosLista');
     const guirnalda = $('#guirnalda');
     const final = $('#regalosFinal');
     const reiniciar = $('#regalosReiniciar');
     const anuncio = $('#regalosAnuncio');
-    const CLAVE = 'cumpleBS-regalos-destapados';
+    const guardado = memoria('cumpleBS-regalos-destapados');
 
     // Se guarda el título y no la posición: así, si agregas o reordenas regalos,
     // ninguno aparece destapado sin haberlo raspado.
@@ -755,22 +884,8 @@
       repetidos.set(r.titulo, n);
       return `${r.titulo}#${n}`;
     });
-    const leer = () => {
-      try {
-        const guardados = JSON.parse(localStorage.getItem(CLAVE));
-        return Array.isArray(guardados) ? guardados.filter((c) => claves.includes(c)) : [];
-      } catch {
-        return [];
-      }
-    };
-    const guardar = () => {
-      try {
-        localStorage.setItem(CLAVE, JSON.stringify([...destapados]));
-      } catch {
-        /* sin almacenamiento disponible: solo dura esta visita */
-      }
-    };
-    const destapados = new Set(leer());
+    const destapados = new Set(guardado.leer().filter((c) => claves.includes(c)));
+    const guardar = () => guardado.guardar(destapados);
 
     /* Guirnalda: a cada regalo le tocan los mismos bombillos */
     const porRegalo = Math.max(1, Math.round((window.innerWidth < 600 ? 10 : 21) / total));
@@ -967,6 +1082,7 @@
   pintarCarta();
   iniciarCarta();
   iniciarRazones();
+  iniciarDeseos();
   iniciarRegalos();
   iniciarApariciones();
 
