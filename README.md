@@ -6,6 +6,8 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 
 - **Cuenta regresiva**: tapa toda la página hasta el 31 de diciembre a las 12:00 a. m. de Canarias (7:00 p. m. del 30 en Colombia) y se abre sola. Mientras tanto, el muñequito arma un regalo gigante que avanza con los días: la tapa se pone en la última hora y el moño en los últimos diez segundos.
 - **Portada**: su nombre, un mensaje de cumpleaños y confeti.
+- **El mundo el día que naciste**: un periódico del 31 de diciembre de 2008 con noticias de España, Colombia y el mundo, y datos curiosos de ese día.
+- **Feliz cumpleaños en 18 idiomas**: sellos de pasaporte. Al tocar uno, el celular lo dice en voz alta si tiene voz para ese idioma; también hay un botón para escucharlos todos.
 - **Nuestra historia**: línea del tiempo que se abre con un botón y se recorre arrastrando con el mouse, con la rueda, con las flechas o deslizando el dedo.
 - **Nuestra distancia**: un globo terráqueo con los dos personajes del proyecto YearAgo, unidos por una línea, con la hora de cada lugar y los días que faltan para verse. Se puede girar con el dedo o el mouse, y la luz del globo muestra dónde es de día en ese momento.
 - **Tu carta**: un sobre que se abre al tocarlo y muestra la carta, con un reproductor para escucharla.
@@ -20,6 +22,8 @@ Todo el contenido personal está en **[js/contenido.js](js/contenido.js)**:
 | Qué | Dónde |
 | --- | --- |
 | Nombre y mensaje de la portada | `nombre`, `apellido`, `portada` |
+| El periódico de 2008 | `naciste` (titular, noticias, recuadros y una foto opcional) |
+| Felicitaciones en idiomas | `idiomas` (frase, cómo se lee y código de voz de cada uno) |
 | Momentos de la línea del tiempo | `momentos` (agrega o quita los que quieras) |
 | Cuenta regresiva | `espera` (fecha de apertura, clave y textos) |
 | Distancia | `distancia` (coordenadas, zonas horarias, día del encuentro y textos) |

@@ -268,6 +268,194 @@
     elementos.forEach((el) => observador.observe(el));
   }
 
+  /* ---------- El mundo el día que naciste ---------- */
+  function pintarNaciste() {
+    const datos = C.naciste;
+    if (!datos) {
+      ocultarSeccion('naciste');
+      return;
+    }
+
+    if (datos.foto) {
+      const figura = $('#periodicoFoto');
+      const imagen = $('img', figura);
+      const portada = $('#periodicoPortada');
+      const quitar = () => {
+        figura.hidden = true;
+        portada.classList.remove('con-foto');
+      };
+      imagen.addEventListener('error', quitar);
+      imagen.src = datos.foto;
+      imagen.alt = datos.pie || '';
+      figura.hidden = false;
+      portada.classList.add('con-foto');
+    }
+
+    const columnas = $('#periodicoColumnas');
+    (datos.columnas || []).forEach(({ titulo, notas = [] }) => {
+      const columna = crear('section', 'periodico-columna');
+      columna.append(crear('h4', 'periodico-seccion', titulo));
+      notas.forEach((nota) => {
+        const el = crear('article', 'periodico-nota');
+        el.append(crear('h5', null, nota.titulo), crear('p', null, nota.texto));
+        columna.append(el);
+      });
+      columnas.append(columna);
+    });
+
+    const recuadros = $('#periodicoDatos');
+    (datos.datos || []).forEach(({ titulo, texto }) => {
+      const el = crear('div', 'periodico-dato');
+      el.append(crear('strong', null, titulo), crear('p', null, texto));
+      recuadros.append(el);
+    });
+  }
+
+  /* ---------- Feliz cumpleaños en muchos idiomas ----------
+     Sellos de pasaporte. Si el dispositivo tiene una voz para ese idioma, al
+     tocar el sello lo dice en voz alta. */
+  function iniciarIdiomas() {
+    const lista = (C.idiomas || []).filter((item) => item && item.frase);
+    if (!lista.length) {
+      ocultarSeccion('idiomas');
+      return;
+    }
+    $('#idiomasCantidad').textContent = lista.length;
+
+    const voz = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    const contenedor = $('#sellos');
+    const todos = $('#idiomasTodos');
+    const giros = [-6, 4, -2, 7, -4, 2, -7, 5];
+    let enCadena = false;
+
+    // La voz más parecida: primero la del mismo país, si no cualquiera del idioma
+    const vozPara = (codigo = '') => {
+      const voces = voz ? voz.getVoices() : [];
+      const normal = (lang) => lang.replace('_', '-').toLowerCase();
+      const idioma = codigo.split('-')[0].toLowerCase();
+      return (
+        voces.find((v) => normal(v.lang) === codigo.toLowerCase()) ||
+        voces.find((v) => normal(v.lang).split('-')[0] === idioma) ||
+        null
+      );
+    };
+
+    const sellos = lista.map((item, i) => {
+      const boton = crear('button', `sello sello-forma-${i % 4} sello-tinta-${(i * 2) % 5}`);
+      boton.type = 'button';
+      boton.style.setProperty('--giro', `${giros[i % giros.length]}deg`);
+      const nombre = item.nativo && item.nativo !== item.idioma ? `${item.nativo} · ${item.idioma}` : item.idioma;
+      const frase = crear('span', 'sello-frase', item.frase);
+      if (item.voz) frase.lang = item.voz;
+      frase.dir = 'auto';
+      boton.append(crear('span', 'sello-idioma', nombre), frase);
+      if (item.lectura) boton.append(crear('span', 'sello-lectura', item.lectura));
+      if (voz) {
+        const oido = crear('span', 'sello-oido');
+        oido.setAttribute('aria-hidden', 'true');
+        oido.innerHTML =
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+        boton.append(oido);
+      }
+      const nota = crear('span', 'sello-nota', 'Tu celular no tiene voz en este idioma');
+      boton.append(nota);
+      const li = crear('li');
+      li.append(boton);
+      contenedor.append(li);
+      return { item, boton, nota };
+    });
+
+    // Marca los sellos sin voz cuando el dispositivo termina de cargar sus voces
+    const revisarVoces = () => {
+      if (!voz || !voz.getVoices().length) return;
+      let alguna = false;
+      sellos.forEach((sello) => {
+        const tiene = Boolean(sello.item.voz && vozPara(sello.item.voz));
+        sello.boton.classList.toggle('sin-voz', !tiene);
+        alguna ||= tiene;
+      });
+      todos.hidden = !alguna;
+      if (alguna) $('#idiomasAyuda').textContent = 'Toca cada sello para escuchar cómo se dice.';
+    };
+    if (voz) {
+      revisarVoces();
+      voz.onvoiceschanged = revisarVoces;
+      setTimeout(revisarVoces, 1200);
+    }
+
+    const sellar = (boton) => {
+      boton.classList.remove('sellado');
+      void boton.offsetWidth;
+      boton.classList.add('sellado');
+    };
+
+    // Lo dice en voz alta; termina en false si no hay voz para ese idioma
+    const decir = (sello) =>
+      new Promise((listo) => {
+        const elegida = vozPara(sello.item.voz);
+        const conocidas = voz ? voz.getVoices().length : 0;
+        if (!voz || !sello.item.voz || (conocidas && !elegida)) {
+          listo(false);
+          return;
+        }
+        const frase = new SpeechSynthesisUtterance(sello.item.frase);
+        frase.lang = sello.item.voz;
+        if (elegida) frase.voice = elegida;
+        frase.rate = 0.85;
+        let reserva;
+        const fin = () => {
+          clearTimeout(reserva);
+          sello.boton.classList.remove('hablando');
+          listo(true);
+        };
+        frase.onend = fin;
+        frase.onerror = fin;
+        reserva = setTimeout(fin, 8000); // algunos navegadores no avisan cuando terminan
+        sello.boton.classList.add('hablando');
+        voz.speak(frase);
+      });
+
+    const detenerCadena = () => {
+      enCadena = false;
+      todos.textContent = 'Escúchalos todos';
+    };
+
+    sellos.forEach((sello) => {
+      sello.boton.addEventListener('click', async () => {
+        detenerCadena();
+        if (voz) voz.cancel();
+        sellar(sello.boton);
+        $('#idiomasAnuncio').textContent = '';
+        const dicho = await decir(sello);
+        revisarVoces();
+        if (dicho || !voz) return;
+        sello.nota.classList.add('visible');
+        setTimeout(() => sello.nota.classList.remove('visible'), 2600);
+      });
+    });
+
+    todos.addEventListener('click', async () => {
+      if (enCadena) {
+        detenerCadena();
+        voz.cancel();
+        return;
+      }
+      voz.cancel();
+      enCadena = true;
+      todos.textContent = 'Detener';
+      for (const sello of sellos) {
+        if (!enCadena) break;
+        if (sello.boton.classList.contains('sin-voz')) continue;
+        sello.boton.scrollIntoView({ block: 'nearest', behavior: reducirMovimiento ? 'auto' : 'smooth' });
+        sellar(sello.boton);
+        $('#idiomasAnuncio').textContent = `${sello.item.idioma}: ${sello.item.frase}`;
+        await decir(sello);
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      detenerCadena();
+    });
+  }
+
   /* ---------- Visor de fotos ---------- */
   const visor = $('#visor');
 
@@ -1332,6 +1520,8 @@
     [
       () => crearCorazones($('.portada .corazones')),
       iniciarNav,
+      pintarNaciste,
+      iniciarIdiomas,
       pintarLineaTiempo,
       iniciarLineaTiempo,
       iniciarVisor,

@@ -46,6 +46,88 @@ window.CONTENIDO = {
     boton: "Descubre lo que hice exclusivamente para ti"
   },
 
+  /* ---------- El mundo el día que naciste ----------
+     Un periódico del 31 de diciembre de 2008. Todos los datos están
+     comprobados; si cambias alguno, que siga siendo cierto.
+
+     foto: (opcional) una foto de ella de bebé, por ejemplo "img/bebe.jpg".
+           Sale en blanco y negro, como en un periódico de verdad.
+     pie:  (opcional) el texto debajo de la foto
+  */
+  naciste: {
+    periodico: "El Diario del 31",
+    fecha: "Miércoles, 31 de diciembre de 2008",
+    titular: "¡Llegó Brianna!",
+    subtitulo: "El 2008 se guardó lo mejor para su último día",
+    entradilla: "Mientras el mundo se preparaba para despedir el año, llegó la noticia más importante de 2008: nació Brianna Seecomar. Esto es lo que pasaba a su alrededor.",
+    foto: "",
+    pie: "",
+    columnas: [
+      {
+        titulo: "España",
+        notas: [
+          { titulo: "España, campeona de Europa", texto: "El 29 de junio, un gol de Fernando Torres ante Alemania, en Viena, le dio a la selección su primera Eurocopa en 44 años." },
+          { titulo: "Nadal, número uno del mundo", texto: "Ganó Wimbledon tras una final épica contra Federer, se colgó el oro en Pekín y el 18 de agosto llegó por primera vez a lo más alto." },
+          { titulo: "Llega Spotify", texto: "El 7 de octubre, España fue uno de los primeros países donde se pudo escuchar música en Spotify." },
+        ],
+      },
+      {
+        titulo: "Colombia",
+        notas: [
+          { titulo: "Operación Jaque", texto: "El 2 de julio, el Ejército rescató a 15 secuestrados, entre ellos Íngrid Betancourt, en una operación que dio la vuelta al mundo." },
+          { titulo: "Juanes arrasa en los Grammy Latinos", texto: "El 13 de noviembre se llevó cinco premios, entre ellos grabación y canción del año por «Me enamora»." },
+          { titulo: "Medallas en Pekín", texto: "Diego Salazar ganó plata en pesas y Jackeline Rentería, bronce en lucha." },
+        ],
+      },
+      {
+        titulo: "El mundo",
+        notas: [
+          { titulo: "Obama gana las elecciones", texto: "El 4 de noviembre fue elegido el primer presidente afroamericano de Estados Unidos." },
+          { titulo: "Los Juegos de Pekín", texto: "Usain Bolt corrió los 100 metros en 9,69 segundos y Michael Phelps ganó ocho medallas de oro." },
+          { titulo: "Nacen las apps", texto: "En julio abrió la App Store del iPhone y en septiembre se presentó el primer celular con Android." },
+        ],
+      },
+    ],
+    // Recuadros al pie del periódico
+    datos: [
+      { titulo: "Un segundo de más", texto: "Tu día fue un segundo más largo: en Canarias, los relojes marcaron 23:59:60 antes de llegar a 2009." },
+      { titulo: "El día 366", texto: "2008 fue bisiesto: tuvo 366 días, y tú llegaste en el último." },
+      { titulo: "La luna", texto: "Era una luna creciente de cuatro días, una rodajita que se veía al anochecer." },
+      { titulo: "En el cine", texto: "Fue el año de WALL·E, El caballero oscuro, Mamma mia! y Crepúsculo." },
+    ],
+  },
+
+  /* ---------- Feliz cumpleaños en muchos idiomas ----------
+     Cada uno es un sello del pasaporte. Al tocarlo, el celular lo lee en voz
+     alta si tiene una voz para ese idioma.
+
+     idioma:  nombre en español
+     nativo:  nombre en ese idioma
+     frase:   la felicitación
+     lectura: (opcional) cómo se lee, para los que no usan nuestro alfabeto
+     voz:     código del idioma para la voz del celular
+  */
+  idiomas: [
+    { idioma: "Inglés", nativo: "English", frase: "Happy birthday!", voz: "en-GB" },
+    { idioma: "Francés", nativo: "Français", frase: "Joyeux anniversaire !", voz: "fr-FR" },
+    { idioma: "Italiano", nativo: "Italiano", frase: "Buon compleanno!", voz: "it-IT" },
+    { idioma: "Portugués", nativo: "Português", frase: "Feliz aniversário!", voz: "pt-BR" },
+    { idioma: "Alemán", nativo: "Deutsch", frase: "Alles Gute zum Geburtstag!", voz: "de-DE" },
+    { idioma: "Catalán", nativo: "Català", frase: "Per molts anys!", voz: "ca-ES" },
+    { idioma: "Sueco", nativo: "Svenska", frase: "Grattis på födelsedagen!", voz: "sv-SE" },
+    { idioma: "Griego", nativo: "Ελληνικά", frase: "Χρόνια πολλά!", lectura: "Chrónia pollá", voz: "el-GR" },
+    { idioma: "Ruso", nativo: "Русский", frase: "С днём рождения!", lectura: "S dnyom rozhdéniya", voz: "ru-RU" },
+    { idioma: "Turco", nativo: "Türkçe", frase: "Doğum günün kutlu olsun!", voz: "tr-TR" },
+    { idioma: "Árabe", nativo: "العربية", frase: "عيد ميلاد سعيد!", lectura: "ʿĪd mīlād saʿīd", voz: "ar-SA" },
+    { idioma: "Hebreo", nativo: "עברית", frase: "יום הולדת שמח!", lectura: "Yom huledet saméaj", voz: "he-IL" },
+    { idioma: "Hindi", nativo: "हिन्दी", frase: "जन्मदिन मुबारक हो!", lectura: "Janmadin mubārak ho", voz: "hi-IN" },
+    { idioma: "Tailandés", nativo: "ไทย", frase: "สุขสันต์วันเกิด!", lectura: "Sùk sǎn wan gòet", voz: "th-TH" },
+    { idioma: "Chino mandarín", nativo: "中文", frase: "生日快乐！", lectura: "Shēngrì kuàilè", voz: "zh-CN" },
+    { idioma: "Japonés", nativo: "日本語", frase: "お誕生日おめでとう！", lectura: "Otanjōbi omedetō", voz: "ja-JP" },
+    { idioma: "Coreano", nativo: "한국어", frase: "생일 축하해!", lectura: "Saengil chukahae", voz: "ko-KR" },
+    { idioma: "Español", nativo: "Español", frase: "¡Feliz cumpleaños, mi amor!", voz: "es-ES" },
+  ],
+
   /* ---------- Línea del tiempo ----------
      Agrega, quita o reordena momentos. Aparecen en este mismo orden.
 

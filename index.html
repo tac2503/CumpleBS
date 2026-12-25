@@ -65,7 +65,8 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-enlaces" id="navEnlaces">
-      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#naciste">2008</a></li>
+      <li><a href="#idiomas">Idiomas</a></li>
       <li><a href="#historia">Nuestra historia</a></li>
       <li><a href="#distancia">Distancia</a></li>
       <li><a href="#carta">Tu carta</a></li>
@@ -88,7 +89,7 @@
       <div class="separador" aria-hidden="true"><span>♥</span></div>
       <p class="portada-titulo" data-contenido="portada.titulo"></p>
       <p class="portada-mensaje" data-contenido="portada.mensaje"></p>
-      <a class="boton" href="#historia" id="botonSorpresa">
+      <a class="boton" href="#naciste" id="botonSorpresa">
         <span data-contenido="portada.boton"></span>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -100,6 +101,56 @@
   </header>
 
   <main>
+    <!-- ===================== EL DÍA QUE NACISTE =====================
+         Las noticias las pone js/main.js desde naciste en js/contenido.js -->
+    <section class="seccion naciste" id="naciste">
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">El día que llegaste</p>
+        <h2 class="seccion-titulo">El mundo el día que naciste</h2>
+      </div>
+
+      <article class="periodico aparecer">
+        <header class="periodico-cabecera">
+          <p class="periodico-nombre" data-contenido="naciste.periodico"></p>
+          <p class="periodico-linea">
+            <span>Edición especial</span>
+            <span data-contenido="naciste.fecha"></span>
+            <span>Precio: un abrazo</span>
+          </p>
+        </header>
+
+        <div class="periodico-portada" id="periodicoPortada">
+          <div class="periodico-principal">
+            <h3 class="periodico-titular" data-contenido="naciste.titular"></h3>
+            <p class="periodico-subtitulo" data-contenido="naciste.subtitulo"></p>
+            <p class="periodico-entradilla" data-contenido="naciste.entradilla"></p>
+          </div>
+          <figure class="periodico-foto" id="periodicoFoto" hidden>
+            <img alt="">
+            <figcaption data-contenido="naciste.pie"></figcaption>
+          </figure>
+        </div>
+
+        <div class="periodico-columnas" id="periodicoColumnas"></div>
+        <div class="periodico-datos" id="periodicoDatos"></div>
+      </article>
+    </section>
+
+    <!-- ===================== IDIOMAS ===================== -->
+    <section class="seccion idiomas" id="idiomas">
+      <div class="seccion-cabecera aparecer">
+        <p class="seccion-etiqueta">Porque te encantan los idiomas</p>
+        <h2 class="seccion-titulo">Feliz cumpleaños en <span id="idiomasCantidad"></span> idiomas</h2>
+        <p class="seccion-texto" id="idiomasAyuda">Cada sello de tu pasaporte es una forma de decírtelo.</p>
+        <button class="boton boton-vino boton-pequeno" type="button" id="idiomasTodos" hidden>Escúchalos todos</button>
+      </div>
+
+      <div class="pasaporte aparecer">
+        <ul class="sellos" id="sellos"></ul>
+      </div>
+      <p class="solo-lectores" aria-live="polite" id="idiomasAnuncio"></p>
+    </section>
+
     <!-- ===================== LÍNEA DEL TIEMPO ===================== -->
     <section class="seccion seccion-historia" id="historia">
       <div class="seccion-cabecera aparecer">
