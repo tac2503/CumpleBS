@@ -1304,6 +1304,93 @@
     };
   }
 
+  /* Ventanas con el porqué de cada regalo. "porque" puede ser un texto o una
+     lista de ventanas { emoji, titulo, texto } que salen una detrás de otra. */
+  function ventanasDe(regalo) {
+    const porque = regalo.porque;
+    const lista = Array.isArray(porque) ? porque : porque ? [porque] : [];
+    return lista
+      .map((v) => (typeof v === 'string' ? { texto: v } : v || {}))
+      .filter((v) => v.texto || v.titulo)
+      .map((v) => ({
+        emoji: v.emoji || regalo.emoji || '🎁',
+        titulo: v.titulo || regalo.titulo || '',
+        texto: v.texto || '',
+      }));
+  }
+
+  const ventana = (() => {
+    const dialogo = $('#ventana');
+    const puede = !!dialogo && typeof dialogo.showModal === 'function';
+    let cola = [];
+    let posicion = 0;
+    let alCerrar = null;
+    const pendientes = []; // por si se destapa otro regalo con una ventana abierta
+
+    function pintar() {
+      const v = cola[posicion];
+      $('.ventana-emoji', dialogo).textContent = v.emoji;
+      $('.ventana-etiqueta', dialogo).textContent =
+        cola.length > 1 ? `${posicion + 1} de ${cola.length}` : 'Por qué este regalo';
+      $('.ventana-titulo', dialogo).textContent = v.titulo;
+      $('.ventana-texto', dialogo).textContent = v.texto;
+      $('.ventana-boton', dialogo).textContent = posicion < cola.length - 1 ? 'Siguiente ♥' : 'Cerrar';
+      const tarjeta = $('.ventana-tarjeta', dialogo);
+      tarjeta.classList.remove('entra');
+      void tarjeta.offsetWidth; // reinicia la animación
+      tarjeta.classList.add('entra');
+    }
+
+    // El botón, Esc y tocar fuera hacen lo mismo: pasar a la siguiente o cerrar.
+    // Así no se pierde ninguna ventana (la promesa de la comida va segunda).
+    function avanzar() {
+      if (posicion < cola.length - 1) {
+        posicion++;
+        pintar();
+        $('.ventana-boton', dialogo).focus();
+        return;
+      }
+      dialogo.close();
+    }
+
+    if (puede) {
+      $('.ventana-boton', dialogo).addEventListener('click', avanzar);
+      dialogo.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        avanzar();
+      });
+      dialogo.addEventListener('click', (e) => {
+        if (e.target === dialogo) avanzar();
+      });
+      dialogo.addEventListener('close', () => {
+        const fin = alCerrar;
+        alCerrar = null;
+        cola = [];
+        if (fin) fin();
+        if (pendientes.length) abrir(...pendientes.shift());
+      });
+    }
+
+    function abrir(ventanas, despues) {
+      if (!puede || !ventanas.length) {
+        if (despues) despues();
+        return;
+      }
+      if (dialogo.open) {
+        pendientes.push([ventanas, despues]);
+        return;
+      }
+      cola = ventanas;
+      posicion = 0;
+      alCerrar = despues || null;
+      pintar();
+      dialogo.showModal();
+      $('.ventana-boton', dialogo).focus();
+    }
+
+    return { abrir };
+  })();
+
   function iniciarRegalos() {
     const regalos = Array.isArray(C.regalos) ? C.regalos : [];
     const total = regalos.length;
@@ -1359,6 +1446,15 @@
       }
       contenido.append(crear('h3', 'regalo-titulo', r.titulo || ''));
       if (r.detalle) contenido.append(crear('p', 'regalo-detalle', r.detalle));
+      const ventanas = ventanasDe(r);
+      let verPorque = null;
+      if (ventanas.length) {
+        verPorque = crear('button', 'regalo-porque', 'Ver por qué ♥');
+        verPorque.type = 'button';
+        verPorque.tabIndex = -1; // tapado bajo la lámina hasta rasparlo
+        verPorque.addEventListener('click', () => ventana.abrir(ventanas, () => verPorque.focus()));
+        contenido.append(verPorque);
+      }
       contenido.setAttribute('aria-hidden', 'true');
 
       const canvas = crear('canvas', 'regalo-lamina');
@@ -1373,31 +1469,42 @@
       const lamina = crearLamina(canvas, LAMINAS[i % LAMINAS.length], () => {
         tarjeta.classList.add('destapado');
         contenido.removeAttribute('aria-hidden');
+        if (verPorque) verPorque.tabIndex = 0;
         anuncio.textContent = `${r.titulo}. ${r.detalle || ''}`;
         destapados.add(claves[i]);
         guardar();
         actualizar();
-        if (destapados.size === total) {
-          setTimeout(() => {
+        // Primero se ve el regalo y luego sale su porqué; con el último regalo,
+        // el mensaje final y el confeti esperan a que se cierre la ventana.
+        const celebrar = () => {
+          if (destapados.size === total && final.hidden) {
             final.hidden = false;
             confeti.lanzar(180);
-          }, reducirMovimiento ? 0 : 700);
-        }
+          }
+        };
+        setTimeout(() => {
+          ventana.abrir(ventanas, () => {
+            if (verPorque) verPorque.focus({ preventScroll: true });
+            celebrar();
+          });
+        }, reducirMovimiento ? 0 : 700);
       });
       if (destapados.has(claves[i])) {
         lamina.quitar();
         contenido.removeAttribute('aria-hidden');
+        if (verPorque) verPorque.tabIndex = 0;
       }
-      return { tarjeta, contenido, lamina };
+      return { tarjeta, contenido, lamina, verPorque };
     });
 
     reiniciar.addEventListener('click', () => {
       if (!window.confirm('¿Volver a tapar todos los regalos?')) return;
       destapados.clear();
       guardar();
-      tarjetas.forEach(({ tarjeta, contenido, lamina }) => {
+      tarjetas.forEach(({ tarjeta, contenido, lamina, verPorque }) => {
         tarjeta.classList.remove('destapado');
         contenido.setAttribute('aria-hidden', 'true');
+        if (verPorque) verPorque.tabIndex = -1;
         lamina.tapar();
       });
       final.hidden = true;

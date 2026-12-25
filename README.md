@@ -13,7 +13,7 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 - **Tu carta**: un sobre que se abre al tocarlo y muestra la carta, con un reproductor para escucharla.
 - **Razones**: grilla de corazones numerados (pensada para 100). Al tocar uno, su razón aparece en una tarjeta destacada; también hay un botón "Una al azar". El avance se guarda en el navegador, así que puede seguir otro día.
 - **Deseos**: un pastel con una vela por deseo. Al tocar una vela se apaga y aparece un deseo; con la última todo queda a oscuras para que ella pida el suyo.
-- **Sala de regalos**: tarjetas para raspar con el dedo o el mouse. Con cada regalo destapado se encienden luces en la sala. También se guarda el avance.
+- **Sala de regalos**: tarjetas para raspar con el dedo o el mouse. Al destapar una, sale una ventana con el porqué de ese regalo (el de la comida tiene dos: la comida a domicilio y la promesa de junio). Con cada regalo destapado se encienden luces en la sala, y el botón "Ver por qué" vuelve a abrir su ventana. También se guarda el avance.
 
 ## Cómo personalizarla
 
@@ -31,7 +31,7 @@ Todo el contenido personal está en **[js/contenido.js](js/contenido.js)**:
 | Tu voz leyendo la carta | `carta.audio` (ruta del archivo) |
 | Razones | `razones` (cada texto es un corazón de la grilla) |
 | Deseos del pastel | `deseos` (una vela por texto, salen en ese orden), `deseosFinal` y `edad` |
-| Regalos para raspar | `regalos` (título, detalle y emoji de cada tarjeta) y `regalosFinal` |
+| Regalos para raspar | `regalos` (título, detalle, emoji y el porqué de cada tarjeta) y `regalosFinal` |
 
 Los títulos de cada sección ("Cada momento contigo", etc.) están en [index.html](index.html).
 
