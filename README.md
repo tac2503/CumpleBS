@@ -4,7 +4,7 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 
 ## Secciones
 
-- **Cuenta regresiva**: tapa toda la página hasta el 31 de diciembre a las 12:00 a. m. de Canarias (7:00 p. m. del 30 en Colombia) y se abre sola. Mientras tanto, el muñequito arma un regalo gigante que avanza con los días: la tapa se pone en la última hora y el moño en los últimos diez segundos.
+- **Cuenta regresiva**: tapa toda la página hasta el 31 de diciembre a las 12:10 a. m. de Canarias (7:10 p. m. del 30 en Colombia) y se abre sola. Mientras tanto, el muñequito arma un regalo gigante que avanza con los días: la tapa se pone en la última hora y el moño en los últimos diez segundos.
 - **Portada**: su nombre, un mensaje de cumpleaños y confeti.
 - **El mundo el día que naciste**: un periódico del 31 de diciembre de 2008 con noticias de España, Colombia y el mundo, y datos curiosos de ese día.
 - **Feliz cumpleaños en 18 idiomas**: sellos de pasaporte. Al tocar uno, el celular lo dice en voz alta si tiene voz para ese idioma; también hay un botón para escucharlos todos.
@@ -42,7 +42,7 @@ Agrega `?ver=tomas` al final de la dirección:
 https://tac2503.github.io/CumpleBS/?ver=tomas
 ```
 
-La palabra se cambia en `espera.clave`. Solo funciona con esa dirección: quien entre por la normal sigue viendo la cuenta regresiva. Para ver el momento en que se abre, pon en `espera.abre` una hora un minuto más tarde que la actual, mírala en tu computadora y **devuélvela a `2026-12-31T00:00:00Z`** antes de subir los cambios.
+La palabra se cambia en `espera.clave`. Solo funciona con esa dirección: quien entre por la normal sigue viendo la cuenta regresiva. Para ver el momento en que se abre, pon en `espera.abre` una hora un minuto más tarde que la actual, mírala en tu computadora y **devuélvela a `2026-12-31T00:10:00Z`** antes de subir los cambios.
 
 La hora se le pregunta a GitHub, así que cambiar el reloj del celular no adelanta nada. Por eso la página necesita internet para confirmar la hora la primera vez que se abre; después, ese dispositivo lo recuerda. Solo si abres `index.html` como archivo en tu computadora se usa el reloj de la computadora.
 

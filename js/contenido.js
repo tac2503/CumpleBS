@@ -18,18 +18,18 @@ window.CONTENIDO = {
      Tapa toda la página hasta la fecha de apertura y después se abre sola.
 
      abre:  fecha y hora exactas. La "Z" del final es la hora de Canarias en
-            invierno, así que esto es el 31 de diciembre a las 12:00 a. m.
-            en Adeje y el 30 de diciembre a las 7:00 p. m. en Colombia.
+            invierno, así que esto es el 31 de diciembre a las 12:10 a. m.
+            en Adeje y el 30 de diciembre a las 7:10 p. m. en Colombia.
      clave: para entrar antes, agrega ?ver=tomas al final de la dirección.
      sinInternet: sale solo si ya es la hora pero no hay conexión para
             confirmarla (la hora se le pregunta a GitHub, no al celular).
   */
   espera: {
-    abre: "2026-12-31T00:00:00Z",
+    abre: "2026-12-31T00:10:00Z",
     clave: "tomas",
     antes: "Brianna, ya casi es",
     titulo: "Tu cumpleaños",
-    mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:00 a. m. en punto.",
+    mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:10 a. m.",
     sinInternet: "Tu sorpresa necesita internet para abrirse. Revisa tu conexión y se abre sola.",
   },
 
@@ -151,14 +151,14 @@ window.CONTENIDO = {
       fecha: "Diciembre · 2025",
       titulo: "Nuestra primera cita",
       descripcion: "Los nervios, las risas y las ganas de que esa noche no se acabara nunca.",
-      imagen: "",
+      imagen: "img/bestial.png",
       emoji: "☕",
     },
     {
       fecha: "Junio · 2026",
       titulo: "Nuestra primera llamada",
       descripcion: "Dijiste que sí, y desde entonces me siento el más afortunado.",
-      imagen: "",
+      imagen: "img/llamada.png",
       emoji: "💕",
     },
     {
