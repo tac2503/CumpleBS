@@ -214,18 +214,12 @@ window.CONTENIDO = {
   /* ---------- Carta ----------
      Reemplaza estos párrafos por tu propia carta.
      Cada texto entre comillas es un párrafo.
-
-     audio: tu voz leyendo la carta. Guarda la grabación en la carpeta audio/
-            y escribe aquí su nombre exacto. Sirve en mp3 o m4a. Mientras el
-            archivo no exista, a ella no le aparece el reproductor.
   */
   carta: {
-    audio: "audio/carta.mp3",
-    audioTitulo: "Escúchala con mi voz",
     saludo: "Mi querida Bri:",
     parrafos: [
       "Hoy es tu día, y quería regalarte algo que no se pudiera envolver: un pedacito de todo lo que siento por ti.",
-      "No todo el mundo cumple años un 31 de diciembte. Es una fecha poco común, y seguro más de una vez te ha tocado compartir tu día con las uvas, los abrazos de medianoche y la cuenta regresiva. Pero, mientras más lo pienso, más creo que no podías haber nacido otro día.",
+      "No todo el mundo cumple años un 31 de diciembre. Es una fecha poco común, y seguro más de una vez te ha tocado compartir tu día con las uvas, los abrazos de medianoche y la cuenta regresiva. Pero, mientras más lo pienso, más creo que no podías haber nacido otro día.",
       "El 31 de diciembre es cuando la gente vuelve a creer. Por muy difícil que haya sido el año, esa noche todos se permiten ilusionarse otra vez: se ponen metas, piden deseos y sienten que algo bueno está por comenzar.",
       "Y eso es justo lo que pasa cuando tú llegas a la vida de alguien. Llegas y dan ganas de empezar de nuevo, de soñar más en grande, de ser mejor. Lo que el mundo siente una sola noche al año, quienes te tenemos cerca lo sentimos cualquier día, solo porque estás tu.",
       "Por eso, cuando esta noche todos celebren la llegada de un nuevo año, yo voy a estar celebrando algo más importante: que un día como hoy llegaste tú.",

@@ -228,20 +228,6 @@
       </div>
 
       <article class="carta" id="cartaPapel" tabindex="-1" hidden>
-        <!-- Mi voz leyendo la carta (el archivo se elige en carta.audio de js/contenido.js) -->
-        <div class="voz" id="voz" hidden>
-          <button class="voz-boton" type="button" id="vozBoton" aria-label="Escuchar la carta">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path class="voz-play" d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.6-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z"/>
-              <path class="voz-pausa" d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z"/>
-            </svg>
-          </button>
-          <div class="voz-centro">
-            <p class="voz-titulo" id="vozTitulo" data-contenido="carta.audioTitulo"></p>
-            <input class="voz-avance" type="range" id="vozAvance" min="0" max="1000" value="0" aria-label="Avance del audio">
-          </div>
-          <span class="voz-tiempo" id="vozTiempo">0:00</span>
-        </div>
         <p class="carta-saludo" data-contenido="carta.saludo"></p>
         <div class="carta-cuerpo" id="cartaCuerpo"></div>
         <p class="carta-despedida" data-contenido="carta.despedida"></p>

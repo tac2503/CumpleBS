@@ -10,7 +10,7 @@ Página de cumpleaños para Brianna, hecha con HTML, CSS y JavaScript puro (sin 
 - **Feliz cumpleaños en 18 idiomas**: sellos de pasaporte. Al tocar uno, el celular lo dice en voz alta si tiene voz para ese idioma; también hay un botón para escucharlos todos.
 - **Nuestra historia**: línea del tiempo que se abre con un botón y se recorre arrastrando con el mouse, con la rueda, con las flechas o deslizando el dedo.
 - **Nuestra distancia**: un globo terráqueo con los dos personajes del proyecto YearAgo, unidos por una línea, con la hora de cada lugar y los días que faltan para verse. Se puede girar con el dedo o el mouse, y la luz del globo muestra dónde es de día en ese momento.
-- **Tu carta**: un sobre que se abre al tocarlo y muestra la carta, con un reproductor para escucharla.
+- **Tu carta**: un sobre que se abre al tocarlo y muestra la carta.
 - **Razones**: grilla de corazones numerados (pensada para 100). Al tocar uno, su razón aparece en una tarjeta destacada; también hay un botón "Una al azar". El avance se guarda en el navegador, así que puede seguir otro día.
 - **Deseos**: un pastel con una vela por deseo. Al tocar una vela se apaga y aparece un deseo; con la última todo queda a oscuras para que ella pida el suyo.
 - **Sala de regalos**: tarjetas para raspar con el dedo o el mouse. Al destapar una, sale una ventana con el porqué de ese regalo (el de la comida tiene dos: la comida a domicilio y la promesa de junio). Con cada regalo destapado se encienden luces en la sala, y el botón "Ver por qué" vuelve a abrir su ventana. También se guarda el avance.
@@ -28,7 +28,6 @@ Todo el contenido personal está en **[js/contenido.js](js/contenido.js)**:
 | Cuenta regresiva | `espera` (fecha de apertura, clave y textos) |
 | Distancia | `distancia` (coordenadas, zonas horarias, día del encuentro y textos) |
 | La carta | `carta.parrafos` (un texto por párrafo) y `carta.firma` |
-| Tu voz leyendo la carta | `carta.audio` (ruta del archivo) |
 | Razones | `razones` (cada texto es un corazón de la grilla) |
 | Deseos del pastel | `deseos` (una vela por texto, salen en ese orden), `deseosFinal` y `edad` |
 | Regalos para raspar | `regalos` (título, detalle, emoji y el porqué de cada tarjeta) y `regalosFinal` |
@@ -48,14 +47,6 @@ La palabra se cambia en `espera.clave`. Solo funciona con esa dirección: quien 
 La hora se le pregunta a GitHub, así que cambiar el reloj del celular no adelanta nada. Por eso la página necesita internet para confirmar la hora la primera vez que se abre; después, ese dispositivo lo recuerda. Solo si abres `index.html` como archivo en tu computadora se usa el reloj de la computadora.
 
 Aun así es una sorpresa, no un candado: los textos y la clave están en un repositorio público.
-
-### Agregar tu voz a la carta
-
-1. Graba la carta con el celular y guarda el archivo en la carpeta `audio/`.
-2. Si se llama `carta.mp3` no hay que tocar nada más. Si tiene otro nombre o es `.m4a`, escríbelo en `carta.audio`, por ejemplo `"audio/carta.m4a"`.
-3. Entra con `?ver=tomas` y abre la carta para probarlo.
-
-Mientras falte el archivo, con `?ver=tomas` aparece un aviso en la carta; a ella no le sale nada. Los audios de WhatsApp (`.ogg` u `.opus`) no suenan en algunos iPhone: conviértelos a mp3 o usa la grabadora del celular.
 
 ### Cambiar el día en que se ven
 

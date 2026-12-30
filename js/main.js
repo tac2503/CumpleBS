@@ -764,73 +764,7 @@
     parrafos.forEach((texto) => cuerpo.append(crear('p', null, texto)));
   }
 
-  // Reproductor con la grabación de la carta. Si el archivo todavía no existe no
-  // se muestra, salvo en la vista previa, donde avisa qué falta.
-  function iniciarVoz() {
-    const { audio: ruta } = C.carta || {};
-    const zona = $('#voz');
-    if (!ruta) return null;
-
-    const audio = new Audio();
-    const boton = $('#vozBoton');
-    const avance = $('#vozAvance');
-    const tiempo = $('#vozTiempo');
-    const enMinutos = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    const conDuracion = () => Number.isFinite(audio.duration) && audio.duration > 0;
-
-    const pintar = () => {
-      const parte = conDuracion() ? audio.currentTime / audio.duration : 0;
-      avance.value = parte * 1000;
-      avance.style.setProperty('--parte', `${parte * 100}%`);
-      avance.setAttribute('aria-valuetext', enMinutos(audio.currentTime));
-      // Sin empezar muestra cuánto dura; sonando, por dónde va
-      tiempo.textContent = enMinutos(audio.currentTime || (conDuracion() ? audio.duration : 0));
-    };
-    const estado = () => {
-      const suena = !audio.paused && !audio.error;
-      zona.classList.toggle('sonando', suena);
-      boton.setAttribute('aria-label', suena ? 'Pausar' : 'Escuchar la carta');
-    };
-
-    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach((e) => audio.addEventListener(e, pintar));
-    ['play', 'pause', 'ended'].forEach((e) => audio.addEventListener(e, estado));
-    audio.addEventListener('ended', () => (audio.currentTime = 0));
-    audio.addEventListener('error', () => {
-      // Ya había cargado: se cayó la conexión, no falta el archivo
-      if (conDuracion()) {
-        estado();
-        return;
-      }
-      zona.hidden = !document.documentElement.classList.contains('vista-previa');
-      zona.classList.add('falta');
-      boton.disabled = avance.disabled = true;
-      $('#vozTitulo').textContent = `Aquí va tu voz: falta el archivo ${ruta}`;
-    });
-
-    boton.addEventListener('click', () => {
-      if (audio.error) {
-        const iba = audio.currentTime;
-        audio.load();
-        audio.currentTime = iba;
-        audio.play().catch(() => {});
-      } else if (audio.paused) {
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-    });
-    avance.addEventListener('input', () => {
-      if (conDuracion()) audio.currentTime = (avance.value / 1000) * audio.duration;
-    });
-
-    zona.hidden = false;
-    audio.preload = 'metadata';
-    audio.src = ruta;
-    return audio;
-  }
-
   function iniciarCarta() {
-    const voz = iniciarVoz();
     const zona = $('#sobreZona');
     const sobre = $('#sobre');
     const carta = $('#cartaPapel');
@@ -854,7 +788,6 @@
 
     cerrar.addEventListener('click', () => {
       clearTimeout(temporizador);
-      if (voz) voz.pause();
       carta.classList.remove('visible');
       carta.hidden = true;
       sobre.classList.remove('abierto');
