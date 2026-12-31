@@ -157,7 +157,7 @@ window.CONTENIDO = {
     {
       fecha: "Junio · 2026",
       titulo: "Nuestra primera llamada",
-      descripcion: "Dijiste que sí, y desde entonces me siento el más afortunado.",
+      descripcion: "Todo empezó por una hoja de vida, y se convirtió en mi actividad favorita.",
       imagen: "img/llamada.png",
       emoji: "💕",
     },
@@ -179,7 +179,7 @@ window.CONTENIDO = {
       fecha: "Hoy",
       titulo: "Tu cumpleaños",
       descripcion: "Celebrando a la persona más increíble que conozco.",
-      imagen: "",
+      imagen: "img/ella.png",
       emoji: "🎂",
     },
   ],
