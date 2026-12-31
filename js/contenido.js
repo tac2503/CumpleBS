@@ -18,18 +18,18 @@ window.CONTENIDO = {
      Tapa toda la página hasta la fecha de apertura y después se abre sola.
 
      abre:  fecha y hora exactas. La "Z" del final es la hora de Canarias en
-            invierno, así que esto es el 31 de diciembre a las 12:10 a. m.
-            en Adeje y el 30 de diciembre a las 7:10 p. m. en Colombia.
+            invierno, así que esto es el 31 de diciembre a las 12:25 a. m.
+            en Adeje y el 30 de diciembre a las 7:25 p. m. en Colombia.
      clave: para entrar antes, agrega ?ver=tomas al final de la dirección.
      sinInternet: sale solo si ya es la hora pero no hay conexión para
             confirmarla (la hora se le pregunta a GitHub, no al celular).
   */
   espera: {
-    abre: "2026-12-31T00:10:00Z",
+    abre: "2026-12-31T00:25:00Z",
     clave: "tomas",
-    antes: "Brianna, ya casi es",
+    antes: "Brianna, ya es",
     titulo: "Tu cumpleaños",
-    mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:10 a. m.",
+    mensaje: "Hay una sorpresa preparándose. Estará lista el 31 de diciembre a las 12:25 a. m.",
     sinInternet: "Tu sorpresa necesita internet para abrirse. Revisa tu conexión y se abre sola.",
   },
 
@@ -164,16 +164,16 @@ window.CONTENIDO = {
     {
       fecha: "Agosto · 2026",
       titulo: "Te dije lo mucho que generabas en mi corazón.",
-      descripcion: "Descubrir lugares nuevos es mucho mejor si es de tu mano.",
+      descripcion: "No aguantaba más, ya necesitaba que lo supieras.",
       imagen: "",
-      emoji: "✈️",
+      emoji: "👩🏽‍❤️‍💋‍👨🏻",
     },
     {
       fecha: "Octubre · 2026",
       titulo: "Jugamos por primera vezzzzz",
-      descripcion: "Porque contigo hasta lo cotidiano se convierte en un recuerdo bonito.",
-      imagen: "",
-      emoji: "🌅",
+      descripcion: "Se nos ocurrió jugar juegos de pareja y el tiempo se pasó volando, luego clash royale y fue lo mejor del mundo.",
+      imagen: "img/juego.png",
+      emoji: "🎮",
     },
     {
       fecha: "Hoy",
