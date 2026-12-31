@@ -436,8 +436,8 @@ window.CONTENIDO = {
       porque: "Se lo mucho que te encanta leer, y los muchos libros que te gustarían, nada me haría más feliz que regalarte un libro que te mueras por leer, dime cual quieres y podrás leerlo. Y cada que lo leas piensas en mi mi amor.",
     },
     {
-      emoji: "🍿", titulo: "Noche de película", detalle: "Tú eliges y yo no me quejo.",
-      porque: "Porque cualquier plan contigo es mi favorito, aunque cada uno esté frente a su pantalla. Tú eliges la película, le damos play al mismo tiempo, y yo no me quejo aunque sea la más cursi del mundo. Porque todo contigo me encanta, y pasar cualquier momento juntos sería increíble.",
+      emoji: "🍰", titulo: "Antojada de dulce?", detalle: "Te endulzo el día.",
+      porque: "Porque se que te encanta y tienes antojos repentinos, dime uno que te de y yo con mucho gusto te lo haré llegar, como por ejemplo tu torta de chocolate.",
     },
     {
       emoji: "❓", titulo: "Tu decides", detalle: "Abre tu mente.",
